@@ -302,6 +302,12 @@ class ExecToolConfig(Base):
     path_append: str = ""
 
 
+class VisionToolsConfig(Base):
+    """Vision routing configuration."""
+
+    prefer_mcp_vision: bool = True  # Prefer MCP vision tools over inline image_url payloads
+
+
 class MCPServerConfig(Base):
     """MCP server connection configuration (stdio or HTTP)."""
 
@@ -318,6 +324,7 @@ class ToolsConfig(Base):
 
     web: WebToolsConfig = Field(default_factory=WebToolsConfig)
     exec: ExecToolConfig = Field(default_factory=ExecToolConfig)
+    vision: VisionToolsConfig = Field(default_factory=VisionToolsConfig)
     restrict_to_workspace: bool = False  # If true, restrict all tool access to workspace directory
     mcp_servers: dict[str, MCPServerConfig] = Field(default_factory=dict)
 

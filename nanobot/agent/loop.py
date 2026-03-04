@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import mimetypes
 import re
 import weakref
 from contextlib import AsyncExitStack
@@ -45,6 +46,7 @@ class AgentLoop:
     """
 
     _TOOL_RESULT_MAX_CHARS = 500
+    _VISION_MCP_KEYWORDS = ("image", "vision", "ocr", "caption", "photo", "picture")
 
     def __init__(
         self,
@@ -60,6 +62,7 @@ class AgentLoop:
         brave_api_key: str | None = None,
         web_proxy: str | None = None,
         exec_config: ExecToolConfig | None = None,
+        prefer_mcp_vision: bool = True,
         cron_service: CronService | None = None,
         restrict_to_workspace: bool = False,
         session_manager: SessionManager | None = None,
@@ -80,6 +83,7 @@ class AgentLoop:
         self.brave_api_key = brave_api_key
         self.web_proxy = web_proxy
         self.exec_config = exec_config or ExecToolConfig()
+        self.prefer_mcp_vision = prefer_mcp_vision
         self.cron_service = cron_service
         self.restrict_to_workspace = restrict_to_workspace
 
@@ -176,6 +180,41 @@ class AgentLoop:
                 return tc.name
             return f'{tc.name}("{val[:40]}…")' if len(val) > 40 else f'{tc.name}("{val}")'
         return ", ".join(_fmt(tc) for tc in tool_calls)
+
+    @staticmethod
+    def _image_paths(media: list[str] | None) -> list[str]:
+        """Extract image file paths from mixed media."""
+        if not media:
+            return []
+        paths: list[str] = []
+        for path in media:
+            mime, _ = mimetypes.guess_type(path)
+            if mime and mime.startswith("image/"):
+                paths.append(path)
+        return paths
+
+    def _has_visual_mcp_tool(self) -> bool:
+        """Return True if any registered MCP tool appears to support image understanding."""
+        for name in self.tools.tool_names:
+            if not name.startswith("mcp_"):
+                continue
+            tool = self.tools.get(name)
+            haystack = f"{name} {tool.description if tool else ''}".lower()
+            if any(keyword in haystack for keyword in self._VISION_MCP_KEYWORDS):
+                return True
+        return False
+
+    @staticmethod
+    def _append_vision_hint(content: str, image_paths: list[str]) -> str:
+        """Append a concise hint to route image understanding through MCP tools."""
+        lines = [
+            "",
+            "[Vision routing]",
+            "Image attachments are available as local files:",
+            *(f"- {path}" for path in image_paths),
+            "Use MCP vision/OCR/image tools to read these files before answering.",
+        ]
+        return content.rstrip() + "\n" + "\n".join(lines)
 
     async def _run_agent_loop(
         self,
@@ -417,10 +456,23 @@ class AgentLoop:
                 message_tool.start_turn()
 
         history = session.get_history(max_messages=self.memory_window)
+        media = msg.media if msg.media else None
+        message_content = msg.content
+        inline_images = True
+
+        image_paths = self._image_paths(media)
+        if self.prefer_mcp_vision and image_paths:
+            if self._has_visual_mcp_tool():
+                inline_images = False
+                message_content = self._append_vision_hint(message_content, image_paths)
+            else:
+                logger.debug("prefer_mcp_vision enabled but no visual MCP tool found; falling back to inline images")
+
         initial_messages = self.context.build_messages(
             history=history,
-            current_message=msg.content,
-            media=msg.media if msg.media else None,
+            current_message=message_content,
+            media=media,
+            inline_images=inline_images,
             channel=msg.channel, chat_id=msg.chat_id,
         )
 

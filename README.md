@@ -868,6 +868,38 @@ Use `toolTimeout` to override the default 30s per-call timeout for slow servers:
 
 MCP tools are automatically discovered and registered on startup. The LLM can use them alongside built-in tools — no extra configuration needed.
 
+### Vision MCP with text-only models
+
+If your model is text-only (for example `glm-5`), inline `image_url` payloads can fail before MCP tools are called.
+Set `tools.vision.preferMcpVision: true` to prefer vision MCP tools when image attachments are present.
+
+```json
+{
+  "tools": {
+    "vision": {
+      "preferMcpVision": true
+    },
+    "mcpServers": {
+      "zai_mcp_server": {
+        "command": "npx",
+        "args": ["-y", "@z_ai/mcp-server"],
+        "env": {
+          "Z_AI_API_KEY": "your_api_key",
+          "Z_AI_MODE": "ZHIPU"
+        }
+      }
+    }
+  }
+}
+```
+
+Behavior:
+- When `preferMcpVision=true` and a vision-like MCP tool is available, nanobot does **not** inline image `data:` URLs to the model.
+- It keeps local attachment paths in the prompt and asks the model to use MCP vision tools first.
+- If no vision MCP tool is detected, nanobot falls back to the original inline-image behavior.
+
+Tip: prefer underscore server keys (e.g. `zai_mcp_server`) to keep generated MCP tool names stable and readable.
+
 
 
 
@@ -879,6 +911,7 @@ MCP tools are automatically discovered and registered on startup. The LLM can us
 
 | Option | Default | Description |
 |--------|---------|-------------|
+| `tools.vision.preferMcpVision` | `true` | Prefer MCP vision tools for image attachments. If no vision MCP tool is detected, nanobot falls back to inline image payloads. |
 | `tools.restrictToWorkspace` | `false` | When `true`, restricts **all** agent tools (shell, file read/write/edit, list) to the workspace directory. Prevents path traversal and out-of-scope access. |
 | `tools.exec.pathAppend` | `""` | Extra directories to append to `PATH` when running shell commands (e.g. `/usr/sbin` for `ufw`). |
 | `channels.*.allowFrom` | `[]` (allow all) | Whitelist of user IDs. Empty = allow everyone; non-empty = only listed users can interact. |

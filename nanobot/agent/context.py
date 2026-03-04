@@ -108,12 +108,13 @@ Reply directly with text for conversations. Only use the 'message' tool to send 
         current_message: str,
         skill_names: list[str] | None = None,
         media: list[str] | None = None,
+        inline_images: bool = True,
         channel: str | None = None,
         chat_id: str | None = None,
     ) -> list[dict[str, Any]]:
         """Build the complete message list for an LLM call."""
         runtime_ctx = self._build_runtime_context(channel, chat_id)
-        user_content = self._build_user_content(current_message, media)
+        user_content = self._build_user_content(current_message, media, inline_images=inline_images)
 
         # Merge runtime context and user content into a single user message
         # to avoid consecutive same-role messages that some providers reject.
@@ -128,9 +129,15 @@ Reply directly with text for conversations. Only use the 'message' tool to send 
             {"role": "user", "content": merged},
         ]
 
-    def _build_user_content(self, text: str, media: list[str] | None) -> str | list[dict[str, Any]]:
+    def _build_user_content(
+        self,
+        text: str,
+        media: list[str] | None,
+        *,
+        inline_images: bool = True,
+    ) -> str | list[dict[str, Any]]:
         """Build user message content with optional base64-encoded images."""
-        if not media:
+        if not media or not inline_images:
             return text
 
         images = []
