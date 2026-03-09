@@ -1,0 +1,438 @@
+{
+  "source_id": "ntsb_dhc3_trim_lock_ring_2022",
+  "source_url": "https://www.ntsb.gov/investigations/Pages/DCA22MA193.aspx",
+  "model": "openai/gpt-5.2",
+  "generated_at": "2026-03-09T07:50:57Z",
+  "case": {
+    "title": "De Havilland Canada DHC-3 Otter trim actuator lock-ring separation accident",
+    "agency": "NTSB",
+    "language": "en",
+    "report_type": "accident",
+    "event_date": "2022-09-04",
+    "publish_date": "2024-03-14",
+    "aircraft_model": "De Havilland Canada DHC-3 Otter",
+    "operator": "West Isle Air",
+    "flight_phase": "cruise",
+    "severity": "major_accident",
+    "summary": "In-flight unthreading of the horizontal stabilizer trim actuator clamp nut due to a missing lock ring led to loss of pitch control and water impact."
+  },
+  "problem_cards": [
+    {
+      "card_id": "pc1",
+      "problem_statement": "Missing trim actuator clamp-nut lock ring allowed clamp nut to unthread, causing trim actuator separation and loss of pitch control.",
+      "system_domain": "flight_control",
+      "flight_phase": "cruise",
+      "scenario": {
+        "flight_phase": "cruise",
+        "weather": "",
+        "mission_type": "Commercial passenger air service flight",
+        "airport_env": "Over water near Mutiny Bay, Washington",
+        "description": "En route, the airplane abruptly pitched down and impacted the water after horizontal stabilizer trim actuator hardware separated."
+      },
+      "assets": [
+        {
+          "name": "Horizontal stabilizer trim actuator",
+          "asset_type": "system",
+          "system_domain": "flight_control",
+          "description": "Actuator assembly that controls horizontal stabilizer position."
+        },
+        {
+          "name": "Trim actuator clamp nut",
+          "asset_type": "other",
+          "system_domain": "flight_control",
+          "description": "Clamp nut attaching the top eye end and bearing assembly to the actuator barrel."
+        },
+        {
+          "name": "Trim actuator lock ring",
+          "asset_type": "other",
+          "system_domain": "flight_control",
+          "description": "Circular wire lock ring designed to prevent the clamp nut from unscrewing."
+        },
+        {
+          "name": "Horizontal stabilizer",
+          "asset_type": "structure",
+          "system_domain": "flight_control",
+          "description": "Stabilizer whose position affects airplane pitch."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Secure clamp nut to actuator barrel",
+          "system_domain": "flight_control",
+          "description": "Maintain threaded retention between clamp nut and actuator barrel to keep actuator assembled."
+        },
+        {
+          "name": "Prevent clamp nut loosening",
+          "system_domain": "flight_control",
+          "description": "Lock ring prevents clamp nut from unscrewing from actuator barrel."
+        },
+        {
+          "name": "Control horizontal stabilizer position",
+          "system_domain": "flight_control",
+          "description": "Trim actuator positions the horizontal stabilizer to provide pitch trim/control."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Lock ring missing from clamp nut",
+          "mode_class": "inspection_omission",
+          "system_domain": "maintenance",
+          "description": "Lock ring not present to secure the clamp nut and actuator barrel together."
+        },
+        {
+          "name": "Clamp nut unthreads from actuator barrel",
+          "mode_class": "structural_damage",
+          "system_domain": "flight_control",
+          "description": "Clamp nut unscrewed from the actuator barrel leading to separation."
+        },
+        {
+          "name": "Loss of trim actuator control of stabilizer position",
+          "mode_class": "loss",
+          "system_domain": "flight_control",
+          "description": "Actuator could not control horizontal stabilizer position after separation."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Horizontal stabilizer moved to extreme trailing-edge-down position",
+          "effect_level": "system",
+          "description": "Stabilizer moved to an extreme position following actuator separation."
+        },
+        {
+          "name": "Airplane pitch uncontrollable",
+          "effect_level": "safety",
+          "description": "Loss of airplane pitch control resulted from stabilizer movement."
+        },
+        {
+          "name": "Water impact after abrupt pitch down",
+          "effect_level": "mission",
+          "description": "Airplane pitched down and impacted the water; fatalities and destruction resulted."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Missing lock ring allowed clamp nut to separate from actuator barrel",
+          "cause_type": "maintenance",
+          "description": "Without the lock ring, the clamp nut and barrel could become separated in flight."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Lock ring installation on clamp nut",
+          "control_type": "maintenance",
+          "status": "ineffective",
+          "description": "Lock ring designed to prevent clamp nut from unscrewing, but it was not present."
+        },
+        {
+          "name": "Secondary locking feature for trim actuator clamp nut",
+          "control_type": "design",
+          "status": "missing",
+          "description": "A secondary locking feature was not required; such a feature could provide redundancy if the lock ring is not installed, fails, or separates in flight."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Abrupt pitch down",
+          "event_type": "system_state",
+          "timestamp_text": "about 1509 Pacific daylight time",
+          "description": "The airplane abruptly pitched down while en route."
+        },
+        {
+          "name": "Water impact",
+          "event_type": "impact",
+          "timestamp_text": "",
+          "description": "The airplane impacted the water in Mutiny Bay near Freeland, Washington."
+        },
+        {
+          "name": "Clamp nut found unscrewed from actuator barrel",
+          "event_type": "inspection",
+          "timestamp_text": "",
+          "description": "Postaccident examination found the clamp nut had unscrewed from the actuator barrel."
+        },
+        {
+          "name": "Lock ring not present",
+          "event_type": "inspection",
+          "timestamp_text": "",
+          "description": "Postaccident examination found the lock ring was not present."
+        }
+      ],
+      "findings": [
+        {
+          "text": "The probable cause of this accident was the in-flight unthreading of the clamp nut from the horizontal stabilizer trim actuator barrel due to a missing lock ring, which resulted in the horizontal stabilizer moving to an extreme trailing-edge-down position rendering the airplane’s pitch uncontrollable.",
+          "finding_class": "probable_cause_related",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "Examination of the airplane revealed that the clamp nut that attached the top eye end and bearing assembly of the horizontal stabilizer trim actuator to the actuator barrel had unscrewed from the barrel. The examination also found that the circular wire lock ring, which was designed to prevent the clamp nut from unscrewing, was not present.",
+          "finding_class": "direct_cause",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Examination of the airplane revealed that the clamp nut that attached the top eye end and bearing assembly of the horizontal stabilizer trim actuator to the actuator barrel had unscrewed from the barrel. The examination also found that the circular wire lock ring, which was designed to prevent the clamp nut from unscrewing, was not present.",
+          "section": "What Happened",
+          "page_hint": ""
+        },
+        {
+          "quote": "We found that if a lock ring is not present to secure the actuator barrel and the clamp nut together, they can become separated, and the actuator would not be able to control the position of the horizontal stabilizer, resulting in a loss of airplane pitch control.",
+          "section": "What We Found",
+          "page_hint": ""
+        },
+        {
+          "quote": "We determined that the probable cause of this accident was the in-flight unthreading of the clamp nut from the horizontal stabilizer trim actuator barrel due to a missing lock ring, which resulted in the horizontal stabilizer moving to an extreme trailing-edge-down position rendering the airplane’s pitch uncontrollable.",
+          "section": "What We Found",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc2",
+      "problem_statement": "Unapproved moisture seal installation could interfere with trim actuator clamp-up and increase clamp nut rotation friction, increasing separation rate if lock ring is absent.",
+      "system_domain": "maintenance",
+      "flight_phase": "unknown",
+      "scenario": {
+        "flight_phase": "unknown",
+        "weather": "",
+        "mission_type": "",
+        "airport_env": "",
+        "description": "Maintenance personnel installed a moisture seal between the clamp nut and eye bolt; NTSB noted potential mechanical interference and increased friction."
+      },
+      "assets": [
+        {
+          "name": "Moisture seal between clamp nut and eye bolt",
+          "asset_type": "other",
+          "system_domain": "maintenance",
+          "description": "Seal installed to prevent environmental elements from entering the actuator."
+        },
+        {
+          "name": "Trim actuator clamp nut",
+          "asset_type": "other",
+          "system_domain": "flight_control",
+          "description": "Clamp nut in the top eye end and bearing assembly."
+        },
+        {
+          "name": "Eye bolt (within eye end and bearing assembly)",
+          "asset_type": "other",
+          "system_domain": "flight_control",
+          "description": "Eye bolt located within the eye end and bearing assembly."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Maintain proper clamp-up of trim actuator top eye end and bearing assembly",
+          "system_domain": "flight_control",
+          "description": "Adjacent parts match up under compressive load from clamp nut tightening."
+        },
+        {
+          "name": "Prevent environmental elements entering actuator",
+          "system_domain": "maintenance",
+          "description": "Moisture seal intended to prevent ingress."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Installation of unapproved moisture seal",
+          "mode_class": "maintenance_error",
+          "system_domain": "maintenance",
+          "description": "Moisture seal not approved by the airplane manufacturer in documentation."
+        },
+        {
+          "name": "Interference in clamp-up of top eye end and bearing assembly",
+          "mode_class": "degradation",
+          "system_domain": "flight_control",
+          "description": "Moisture seal has the potential to create interference in clamp-up."
+        },
+        {
+          "name": "Increased rotational friction between clamp nut and eye bolt",
+          "mode_class": "degradation",
+          "system_domain": "flight_control",
+          "description": "Moisture seal increased rotational friction with potential to increase separation rate absent lock ring."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Increased rate of clamp nut/barrel separation when lock ring absent",
+          "effect_level": "system",
+          "description": "Higher friction has the potential to increase the rate of separation between the clamp nut and barrel in the absence of the lock ring."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Maintenance action to prevent environmental ingress",
+          "cause_type": "maintenance",
+          "description": "Moisture seal was installed to prevent environmental elements from entering the actuator."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Manufacturer-approved maintenance documentation for actuator sealing/assembly",
+          "control_type": "procedure",
+          "status": "missing",
+          "description": "Moisture seal was not approved by the airplane manufacturer in any documentation."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Moisture seal installed between clamp nut and eye bolt",
+          "event_type": "inspection",
+          "timestamp_text": "",
+          "description": "Investigation found maintenance personnel installed a moisture seal between the clamp nut and the eye bolt."
+        }
+      ],
+      "findings": [
+        {
+          "text": "The moisture seal, which was not approved by the airplane manufacturer in any documentation, has the potential to create interference in the clamp up of the top eye end and bearing assembly.",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "In addition, the moisture seal increased the rotational friction between the clamp nut and eye bolt, which has the potential to increase the rate of separation between the clamp nut and barrel in the absence of the lock ring.",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "We also found that, to prevent environmental elements from entering the actuator, maintenance personnel installed a moisture seal between the clamp nut and the eye bolt.",
+          "section": "What We Found",
+          "page_hint": ""
+        },
+        {
+          "quote": "The moisture seal, which was not approved by the airplane manufacturer in any documentation, has the potential to create interference in the clamp up of the top eye end and bearing assembly.",
+          "section": "What We Found",
+          "page_hint": ""
+        },
+        {
+          "quote": "In addition, the moisture seal increased the rotational friction between the clamp nut and eye bolt, which has the potential to increase the rate of separation between the clamp nut and barrel in the absence of the lock ring.",
+          "section": "What We Found",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc3",
+      "problem_statement": "Maintenance documentation gaps for trim actuator assembly could lead to lock ring installation errors.",
+      "system_domain": "maintenance",
+      "flight_phase": "ground_maintenance",
+      "scenario": {
+        "flight_phase": "ground_maintenance",
+        "weather": "",
+        "mission_type": "",
+        "airport_env": "",
+        "description": "Investigation identified multiple documentation/guidance gaps that could contribute to errors with clamp nut and lock ring installation."
+      },
+      "assets": [
+        {
+          "name": "Maintenance documents for horizontal stabilizer trim actuator assembly",
+          "asset_type": "other",
+          "system_domain": "maintenance",
+          "description": "Documents and guidance pertaining to trim actuator assembly and lock ring installation."
+        },
+        {
+          "name": "Trim actuator clamp nut lock ring hole(s)",
+          "asset_type": "other",
+          "system_domain": "maintenance",
+          "description": "Holes used for lock ring installation; damage inspection not specified."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Provide clear installation guidance for clamp nut and lock ring",
+          "system_domain": "maintenance",
+          "description": "Define allowable drilling, torque, inspections, and proper lock ring installation."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Incomplete maintenance guidance for clamp nut preparation and installation",
+          "mode_class": "other",
+          "system_domain": "maintenance",
+          "description": "Documents do not define allowable drilled holes or specify clamp nut torque requirement."
+        },
+        {
+          "name": "Incomplete inspection guidance for lock ring hole condition",
+          "mode_class": "inspection_omission",
+          "system_domain": "maintenance",
+          "description": "Documents do not instruct personnel to inspect clamp nut lock ring hole(s) for damage before installation."
+        },
+        {
+          "name": "Inadequate guidance to verify correct lock ring installation",
+          "mode_class": "other",
+          "system_domain": "maintenance",
+          "description": "Documents do not ensure that the lock ring is installed properly."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Risk of lock ring installation errors",
+          "effect_level": "safety",
+          "description": "Document gaps could lead to errors concerning lock ring installation."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Maintenance documentation did not specify key installation/inspection criteria",
+          "cause_type": "organizational",
+          "description": "Guidance lacked specifics on holes, torque, inspection, and verification related to lock ring installation."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Define allowable number of clamp nut drilled holes",
+          "control_type": "procedure",
+          "status": "recommended",
+          "description": "Maintenance documents do not currently define how many holes are allowed to be drilled into a clamp nut."
+        },
+        {
+          "name": "Specify clamp nut installation torque",
+          "control_type": "procedure",
+          "status": "recommended",
+          "description": "Maintenance documents do not currently specify a torque requirement for the installation of the clamp nut."
+        },
+        {
+          "name": "Inspect clamp nut lock ring hole(s) for damage before installation",
+          "control_type": "inspection",
+          "status": "recommended",
+          "description": "Maintenance documents do not currently instruct personnel to inspect the clamp nut lock ring hole(s) for damage before installation."
+        },
+        {
+          "name": "Verification steps to ensure lock ring installed properly",
+          "control_type": "procedure",
+          "status": "recommended",
+          "description": "Maintenance documents do not currently ensure that the lock ring is installed properly."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Documentation gaps identified for trim actuator assembly guidance",
+          "event_type": "inspection",
+          "timestamp_text": "",
+          "description": "Investigation identified missing guidance elements that could lead to lock ring installation errors."
+        }
+      ],
+      "findings": [
+        {
+          "text": "The investigation identified maintenance documents and guidance pertaining to the horizontal stabilizer trim actuator assembly that, although found not to be;causal in this accident, could lead to errors concerning the lock ring installation.",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "The investigation identified maintenance documents and guidance pertaining to the horizontal stabilizer trim actuator assembly that, although found not to be;causal in this accident, could lead to errors concerning the lock ring installation.",
+          "section": "What We Found",
+          "page_hint": ""
+        },
+        {
+          "quote": "For example, maintenance documents do not currently define how many holes are allowed to be drilled into a clamp nut, specify a torque requirement for the installation of the clamp nut, instruct personnel to inspect the clamp nut lock ring hole(s) for damage before installation, or ensure that the lock ring is installed properly.",
+          "section": "What We Found",
+          "page_hint": ""
+        }
+      ]
+    }
+  ]
+}

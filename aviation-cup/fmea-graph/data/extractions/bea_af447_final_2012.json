@@ -1,0 +1,381 @@
+{
+  "source_id": "bea_af447_final_2012",
+  "source_url": "https://bea.aero/fileadmin/uploads/tx_elyextendttnews/presentation.rapport.final.05juillet2012.en_04.pdf",
+  "model": "openai/gpt-5.2",
+  "generated_at": "2026-03-09T07:52:52Z",
+  "case": {
+    "title": "Final report on the accident on 1st June 2009 to the Airbus A330-203 registered F-GZCP operated by Air France flight AF447 Rio de Janeiro - Paris",
+    "agency": "BEA",
+    "language": "en",
+    "report_type": "accident",
+    "event_date": "2009-06-01",
+    "publish_date": "2012-07-05",
+    "aircraft_model": "Airbus A330-203",
+    "operator": "Air France",
+    "flight_phase": "cruise",
+    "severity": "accident",
+    "summary": "Report excerpt cites training gaps, degraded task-sharing, unclear airspeed inconsistency display, and crew not heeding stall warning; includes high-level safety recommendation topics."
+  },
+  "problem_cards": [
+    {
+      "card_id": "pc1",
+      "problem_statement": "Lack of high-altitude manual handling and airspeed anomaly procedure training increased risk of improper response to speed indication anomalies.",
+      "system_domain": "operation",
+      "flight_phase": "cruise",
+      "scenario": {
+        "flight_phase": "cruise",
+        "weather": "",
+        "mission_type": "Scheduled passenger flight",
+        "airport_env": "",
+        "description": "High-altitude cruise conditions with speed indication anomalies requiring manual handling skills and specific procedures."
+      },
+      "assets": [
+        {
+          "name": "Flight crew",
+          "asset_type": "other",
+          "system_domain": "operation",
+          "description": "Pilots responsible for manual aircraft handling and applying procedures for speed indication anomalies."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Manual aircraft handling at high altitude",
+          "system_domain": "operation",
+          "description": "Maintain controlled flight manually when needed during high-altitude cruise."
+        },
+        {
+          "name": "Apply speed indication anomaly procedure",
+          "system_domain": "operation",
+          "description": "Recognize and respond correctly to abnormal or unreliable speed indications."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Insufficient pilot training for high-altitude manual handling and speed indication anomalies",
+          "mode_class": "other",
+          "system_domain": "operation",
+          "description": "Training gap in manual handling at high altitude and procedures relating to speed indication anomalies."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Reduced ability to manage speed indication anomalies",
+          "effect_level": "system",
+          "description": "Higher likelihood of inappropriate or ineffective crew response when speed indications are abnormal."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Absence of relevant training",
+          "cause_type": "organizational",
+          "description": "Initial/recurrent training did not cover high-altitude manual handling and speed indication anomaly procedures as needed."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Initial and recurrent training for pilots",
+          "control_type": "training",
+          "status": "recommended",
+          "description": "Safety recommendation topic to address training gaps."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "Initial and recurrent training for pilots",
+          "target_org": "",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Speed indication anomalies encountered",
+          "event_type": "system_state",
+          "timestamp_text": "",
+          "description": "Situation requiring a procedure relating to speed indication anomalies."
+        }
+      ],
+      "findings": [
+        {
+          "text": "An absence of training, at high altitude, in manual aeroplane handling and the procedure relating to speed indication anomalies",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "An absence of training, at high altitude, in manual aeroplane\nhandling and the procedure relating to speed indication\nanomalies",
+          "section": "excerpt",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc2",
+      "problem_statement": "Cockpit display did not clearly present airspeed inconsistencies detected by computers, reducing crew awareness of unreliable airspeed conditions.",
+      "system_domain": "avionics",
+      "flight_phase": "cruise",
+      "scenario": {
+        "flight_phase": "cruise",
+        "weather": "",
+        "mission_type": "Scheduled passenger flight",
+        "airport_env": "",
+        "description": "Computers identified airspeed inconsistencies, but cockpit display was not clear about them."
+      },
+      "assets": [
+        {
+          "name": "Cockpit airspeed/flight display system",
+          "asset_type": "system",
+          "system_domain": "avionics",
+          "description": "Displays airspeed information and related consistency status to the crew."
+        },
+        {
+          "name": "Airspeed consistency monitoring (computer function)",
+          "asset_type": "system",
+          "system_domain": "avionics",
+          "description": "Computers identify airspeed inconsistencies."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Display airspeed inconsistencies to crew",
+          "system_domain": "avionics",
+          "description": "Provide a clear cockpit indication when airspeed values are inconsistent."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Unclear cockpit display of detected airspeed inconsistencies",
+          "mode_class": "erroneous_output",
+          "system_domain": "avionics",
+          "description": "Airspeed inconsistency information identified by computers not clearly displayed in cockpit."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Reduced crew situation awareness of airspeed reliability",
+          "effect_level": "system",
+          "description": "Crew may not recognize or appropriately account for airspeed inconsistencies."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Insufficient human-machine interface for airspeed inconsistency annunciation",
+          "cause_type": "technical",
+          "description": "Display clarity inadequate regarding inconsistencies identified by computers."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Aeroplane systems improvements",
+          "control_type": "design",
+          "status": "recommended",
+          "description": "Safety recommendation topic covering airplane systems."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "Aeroplane systems",
+          "target_org": "",
+          "priority": "unknown",
+          "recommendation_type": "design"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Airspeed inconsistencies identified by computers",
+          "event_type": "system_state",
+          "timestamp_text": "",
+          "description": "Onboard computers detected inconsistencies in airspeed."
+        },
+        {
+          "name": "Lack of clear cockpit display of airspeed inconsistencies",
+          "event_type": "failure",
+          "timestamp_text": "",
+          "description": "Crew did not have a clear display of inconsistencies detected by computers."
+        }
+      ],
+      "findings": [
+        {
+          "text": "Lack of a clear display in the cockpit of the airspeed inconsistencies identified by the computers",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Lack of a clear display in the cockpit of the airspeed\ninconsistencies identified by the computers",
+          "section": "excerpt",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc3",
+      "problem_statement": "Crew coordination and response were degraded by startle/incomprehension and the stall warning was not taken into account, increasing risk of loss of control.",
+      "system_domain": "operation",
+      "flight_phase": "cruise",
+      "scenario": {
+        "flight_phase": "cruise",
+        "weather": "",
+        "mission_type": "Scheduled passenger flight",
+        "airport_env": "",
+        "description": "At high altitude, crew experienced startle and incomprehension; coordination weakened; stall warning not heeded."
+      },
+      "assets": [
+        {
+          "name": "Flight crew",
+          "asset_type": "other",
+          "system_domain": "operation",
+          "description": "Pilots performing task-sharing/CRM and responding to warnings."
+        },
+        {
+          "name": "Stall warning system",
+          "asset_type": "system",
+          "system_domain": "avionics",
+          "description": "Provides stall warning to the crew."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Task-sharing / crew coordination",
+          "system_domain": "operation",
+          "description": "Allocate tasks and maintain shared understanding during abnormal situations."
+        },
+        {
+          "name": "Respond to stall warning",
+          "system_domain": "operation",
+          "description": "Recognize stall warning and apply appropriate recovery actions."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Task-sharing weakened by startle effect and incomprehension",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Crew coordination degraded due to startle and lack of understanding of the situation."
+        },
+        {
+          "name": "Stall warning not taken into account",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Crew did not consider or act upon stall warning indications."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Degraded decision-making and control response",
+          "effect_level": "system",
+          "description": "Reduced effectiveness of crew actions during an abnormal event."
+        },
+        {
+          "name": "Increased risk of loss of control",
+          "effect_level": "safety",
+          "description": "Not accounting for stall warning can contribute to continued unsafe flight state."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Startle effect",
+          "cause_type": "human",
+          "description": "Startle contributed to weakened task-sharing."
+        },
+        {
+          "name": "Incomprehension of the situation",
+          "cause_type": "human",
+          "description": "Lack of understanding contributed to weakened task-sharing."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Initial and recurrent training for pilots",
+          "control_type": "training",
+          "status": "recommended",
+          "description": "Training topic potentially addressing crew response and coordination."
+        },
+        {
+          "name": "The feedback process",
+          "control_type": "safety_management",
+          "status": "recommended",
+          "description": "Safety recommendation topic to improve learning/feedback."
+        },
+        {
+          "name": "Surveillance of the operator",
+          "control_type": "oversight",
+          "status": "recommended",
+          "description": "Safety recommendation topic addressing operator oversight."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "Initial and recurrent training for pilots",
+          "target_org": "",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        },
+        {
+          "text": "The feedback process",
+          "target_org": "",
+          "priority": "unknown",
+          "recommendation_type": "other"
+        },
+        {
+          "text": "Surveillance of the operator",
+          "target_org": "",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Startle effect experienced",
+          "event_type": "system_state",
+          "timestamp_text": "",
+          "description": "Startle affected crew task-sharing."
+        },
+        {
+          "name": "Incomprehension of the situation",
+          "event_type": "system_state",
+          "timestamp_text": "",
+          "description": "Crew did not understand the situation."
+        },
+        {
+          "name": "Stall warning present",
+          "event_type": "warning",
+          "timestamp_text": "",
+          "description": "A stall warning was available to the crew."
+        },
+        {
+          "name": "Crew did not take stall warning into account",
+          "event_type": "crew_action",
+          "timestamp_text": "",
+          "description": "Crew response did not consider the stall warning."
+        }
+      ],
+      "findings": [
+        {
+          "text": "Task-sharing weakened by the startle effect and by\nincomprehension of the situation",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "The crew not taking into account the stall warning",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Task-sharing weakened by the startle effect and by\nincomprehension of the situation",
+          "section": "excerpt",
+          "page_hint": ""
+        },
+        {
+          "quote": "The crew not taking into account the stall warning",
+          "section": "excerpt",
+          "page_hint": ""
+        }
+      ]
+    }
+  ]
+}

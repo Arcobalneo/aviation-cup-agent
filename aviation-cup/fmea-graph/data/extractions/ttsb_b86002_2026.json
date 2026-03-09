@@ -1,0 +1,612 @@
+{
+  "source_id": "ttsb_b86002_2026",
+  "source_url": "https://www.ttsb.gov.tw/media/9234/%E5%AE%89%E6%8D%B7b-86002%E8%AA%BF%E6%9F%A5%E5%A0%B1%E5%91%8A.pdf",
+  "model": "openai/gpt-5.2",
+  "generated_at": "2026-03-09T07:55:42Z",
+  "case": {
+    "title": "1131104安捷航空B-86002金門機場落地後發現機體結構實質損害調查報告",
+    "agency": "TTSB",
+    "language": "zh",
+    "report_type": "investigation_report",
+    "event_date": "2024-11-04",
+    "publish_date": "2026-11-17",
+    "aircraft_model": "Tecnam P2012",
+    "operator": "安捷航空股份有限公司",
+    "flight_phase": "landing",
+    "severity": "serious_incident",
+    "summary": "落地滑跑左主輪爆胎，後續檢查發現左起落架箱梁前後機身框架與外蒙皮等結構實質損害；報告指出可能與重落地衝擊超載、通報/監控機制與訓練熟練度等風險因素相關。"
+  },
+  "problem_cards": [
+    {
+      "card_id": "pc1",
+      "problem_statement": "Fuselage structural damage near left landing gear beam was found after landing; impact loads during left main wheel touchdown may have exceeded structural capacity, but exact damage timing/cause could not be confirmed.",
+      "system_domain": "airframe_structure",
+      "flight_phase": "landing",
+      "scenario": {
+        "flight_phase": "landing",
+        "weather": "天氣狀況符合安捷進場落地規範，與天氣因素無關",
+        "mission_type": "EMS（緊急醫療服務）任務（文中提及任務特性）",
+        "airport_env": "金門機場跑道；落地滑跑後停止於跑道上",
+        "description": "落地滑跑左主輪爆胎後停止，後續拆除整流罩/內牆板檢查時發現機身結構損害。"
+      },
+      "assets": [
+        {
+          "name": "Fuselage frames near left landing gear beam (forward/aft)",
+          "asset_type": "structure",
+          "system_domain": "airframe_structure",
+          "description": "左起落架箱梁前、後之機身框架"
+        },
+        {
+          "name": "Fuselage outer skin and rivets",
+          "asset_type": "structure",
+          "system_domain": "airframe_structure",
+          "description": "機身外蒙皮皺褶與固定鉚釘斷裂"
+        },
+        {
+          "name": "Garmin G1000 flight data recording",
+          "asset_type": "system",
+          "system_domain": "avionics",
+          "description": "航電系統（G1000）飛航資料紀錄"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Absorb landing loads without structural damage",
+          "system_domain": "airframe_structure",
+          "description": "機體結構承受落地衝擊力並維持結構完整"
+        },
+        {
+          "name": "Record landing dynamics for event detection",
+          "system_domain": "avionics",
+          "description": "以飛航資料紀錄支援重落地/結構風險評估"
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Fuselage frame deformation near left landing gear beam",
+          "mode_class": "structural_damage",
+          "system_domain": "airframe_structure",
+          "description": "左起落架箱梁前、後之機身框架變形"
+        },
+        {
+          "name": "Skin wrinkling and rivet failure",
+          "mode_class": "structural_damage",
+          "system_domain": "airframe_structure",
+          "description": "機身外蒙皮皺褶與鉚釘斷裂"
+        },
+        {
+          "name": "Low-rate flight data sampling misses peak acceleration",
+          "mode_class": "degradation",
+          "system_domain": "avionics",
+          "description": "G1000取樣率1 Hz可能未記錄實際落地峰值"
+        },
+        {
+          "name": "No prior inspection data for damaged area",
+          "mode_class": "inspection_omission",
+          "system_domain": "maintenance",
+          "description": "事故前未曾檢查受損部位，缺乏可佐證損害發生時間之資料"
+        }
+      ],
+      "effects": [
+        {
+          "name": "Substantial fuselage structural damage",
+          "effect_level": "system",
+          "description": "機身框架變形、外蒙皮皺褶、鉚釘斷裂等實質損害"
+        },
+        {
+          "name": "Unable to determine exact cause/time of damage",
+          "effect_level": "mission",
+          "description": "因資料限制無法確認結構受損之確切原因"
+        }
+      ],
+      "causes": [
+        {
+          "name": "Touchdown impact load exceeded structural load capacity (possible)",
+          "cause_type": "technical",
+          "description": "落地過程左主輪觸地時機體承受衝擊力可能超出負載能力"
+        },
+        {
+          "name": "Insufficient evidence due to low sampling and lack of inspections",
+          "cause_type": "organizational",
+          "description": "紀錄取樣率低且事故前未檢查受損部位，導致無法確認損害發生時間/原因"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Post-hard-landing structural inspection",
+          "control_type": "inspection",
+          "status": "unknown",
+          "description": "重落地後進行結構檢查以早期發現損害（文中指出可能未及時檢查）"
+        },
+        {
+          "name": "Use of recorded flight data to support landing event assessment",
+          "control_type": "safety_management",
+          "status": "ineffective",
+          "description": "G1000取樣率限制可能導致峰值未被記錄，降低重落地判識能力"
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "強化「疑似重落地」之監控與通報機制，以及早發現航機重落地所造成之結構損害。",
+          "target_org": "安捷航空股份有限公司",
+          "priority": "unknown",
+          "recommendation_type": "procedure"
+        },
+        {
+          "text": "督導安捷強化「疑似重落地」之監控與通報機制，並加強飛航組員進場落地操作之訓練與考驗。",
+          "target_org": "交通部民用航空局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Left main tire blowout during landing rollout",
+          "event_type": "failure",
+          "timestamp_text": "落地滾行時",
+          "description": "跑道落地滾行時發生左主輪爆胎，隨後停止於跑道上"
+        },
+        {
+          "name": "Structural damage discovered after removing fairing",
+          "event_type": "inspection",
+          "timestamp_text": "11月5日",
+          "description": "拆除左起落架箱梁整流罩後發現機身外蒙皮皺褶及7顆固定鉚釘斷裂"
+        },
+        {
+          "name": "Fuselage frame deformation discovered after removing interior wall panels",
+          "event_type": "inspection",
+          "timestamp_text": "11月7日",
+          "description": "拆除機身內牆板後發現左起落架箱梁前、後之機身框架變形"
+        }
+      ],
+      "findings": [
+        {
+          "text": "事故機左起落架箱梁前、後之機身框架遭受實質損害，其可能原因為落地過程左主輪觸地時，機體結構所承受之衝擊力超出負載能力所致。",
+          "finding_class": "probable_cause_related",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "因 G1000 紀錄之取樣率（1 Hz）較低...且安捷於事故前未曾檢查過該受損部位...故無法確認該機結構受損之確切原因。",
+          "finding_class": "key_issue",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "跑道落地滾行時，發生左主輪爆胎，隨後停止於跑道上，無人員傷亡。",
+          "section": "事實摘要/事件經過段落",
+          "page_hint": ""
+        },
+        {
+          "quote": "11 月 5 日，安捷機務人員拆除左起落架箱梁整流罩後，發現機身外蒙皮有皺褶現象及 7 顆固定鉚釘斷裂；11 月 7 日拆除機身內牆板後，發現左起落架箱梁前、後之機身框架變形。",
+          "section": "事實摘要/航空器損害段落",
+          "page_hint": ""
+        },
+        {
+          "quote": "事故機左起落架箱梁前、後之機身框架遭受實質損害，其可能原因為落地過程左主輪觸地時，機體結構所承受之衝擊力超出負載能力所致。",
+          "section": "3.1 與可能肇因有關之調查發現",
+          "page_hint": "第3章"
+        },
+        {
+          "quote": "然因 G1000 紀錄之取樣率（1 Hz）較低，可能有實際落地時之加速度峰值遠高於紀錄數值而未被記錄，且安捷於事故前未曾檢查過該受損部位，無相關資料可佐證實際損害發生時間，故無法確認該機結構受損之確切原因。",
+          "section": "3.1 與可能肇因有關之調查發現",
+          "page_hint": "第3章"
+        }
+      ]
+    },
+    {
+      "card_id": "pc2",
+      "problem_statement": "Suspected hard-landing assessment relied on personnel self-reporting; SMS did not effectively promote reporting, creating risk of delayed inspection and undetected structural damage.",
+      "system_domain": "safety_management",
+      "flight_phase": "unknown",
+      "scenario": {
+        "flight_phase": "unknown",
+        "weather": "",
+        "mission_type": "",
+        "airport_env": "",
+        "description": "組織層級之重落地監控/通報與檢查觸發機制不足，可能導致帶損害飛行風險。"
+      },
+      "assets": [
+        {
+          "name": "Suspected hard-landing monitoring and reporting mechanism",
+          "asset_type": "system",
+          "system_domain": "safety_management",
+          "description": "「疑似重落地」評估/通報機制"
+        },
+        {
+          "name": "Safety Management System (SMS)",
+          "asset_type": "system",
+          "system_domain": "safety_management",
+          "description": "促進人員主動提報潛在風險事件之管理系統"
+        },
+        {
+          "name": "Aircraft structural inspection process after hard landing",
+          "asset_type": "system",
+          "system_domain": "maintenance",
+          "description": "重落地後檢查以早期發現結構損害"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Detect and report suspected hard landings",
+          "system_domain": "safety_management",
+          "description": "監控落地事件並觸發通報"
+        },
+        {
+          "name": "Trigger timely post-event inspections",
+          "system_domain": "maintenance",
+          "description": "於重落地後及時檢查結構"
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Hard-landing assessment depends solely on self-reporting",
+          "mode_class": "other",
+          "system_domain": "safety_management",
+          "description": "完全仰賴操作人員主動提報"
+        },
+        {
+          "name": "SMS ineffective in promoting proactive reporting",
+          "mode_class": "degradation",
+          "system_domain": "safety_management",
+          "description": "未能有效發揮促進主動提報之功能"
+        },
+        {
+          "name": "Delayed or missed post-hard-landing inspection",
+          "mode_class": "inspection_omission",
+          "system_domain": "maintenance",
+          "description": "航機發生重落地後可能未被及時檢查"
+        }
+      ],
+      "effects": [
+        {
+          "name": "Structural damage not found in time",
+          "effect_level": "system",
+          "description": "相關結構如有損害亦可能未被及時發現"
+        },
+        {
+          "name": "Risk of flying with damage before scheduled maintenance",
+          "effect_level": "safety",
+          "description": "週期性維護檢查前存在帶損害飛行風險，危及飛航安全"
+        }
+      ],
+      "causes": [
+        {
+          "name": "Reliance on voluntary reporting without effective SMS support",
+          "cause_type": "organizational",
+          "description": "評估機制設計與SMS推動不足，降低事件揭露與檢查觸發機率"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Hard-landing monitoring and reporting procedure",
+          "control_type": "procedure",
+          "status": "ineffective",
+          "description": "既有機制存在但仰賴主動提報且SMS未有效促進"
+        },
+        {
+          "name": "Strengthened monitoring/reporting mechanism",
+          "control_type": "safety_management",
+          "status": "recommended",
+          "description": "運安改善建議要求強化監控與通報以早期發現結構損害"
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "強化「疑似重落地」之監控與通報機制，以及早發現航機重落地所造成之結構損害。",
+          "target_org": "安捷航空股份有限公司",
+          "priority": "unknown",
+          "recommendation_type": "safety_management"
+        },
+        {
+          "text": "督導安捷強化「疑似重落地」之監控與通報機制，並加強飛航組員進場落地操作之訓練與考驗。",
+          "target_org": "交通部民用航空局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Hard landing may not be promptly inspected (risk statement)",
+          "event_type": "other",
+          "timestamp_text": "",
+          "description": "報告指出重落地後可能未被及時檢查，結構損害可能未及時發現"
+        }
+      ],
+      "findings": [
+        {
+          "text": "安捷之「疑似重落地」評估機制完全仰賴所屬操作人員主動提報，惟其安全管理系統未能有效發揮促進人員主動提報潛在風險事件之功能，致使航機發生重落地後可能未被及時檢查...存在帶損害飛行之風險，危及飛航安全。",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "安捷之「疑似重落地」評估機制完全仰賴所屬操作人員主動提報，惟其安全管理系統未能有效發揮促進人員主動提報潛在風險事件之功能，致使航機發生重落地後可能未被及時檢查，相關結構如有損害，亦可能未被及時發現，進而導致航機於週期性維護檢查前，存在帶損害飛行之風險，危及飛航安全。",
+          "section": "3.2 與風險有關之調查發現",
+          "page_hint": "第3章"
+        },
+        {
+          "quote": "強化「疑似重落地」之監控與通報機制，以及早發現航機重落地所造成之結構損害29。（TTSB-ASR-25-11-001）",
+          "section": "4.1 改善建議",
+          "page_hint": "第4章"
+        },
+        {
+          "quote": "督導安捷強化「疑似重落地」之監控與通報機制，並加強飛航組員進場落地操作之訓練與考驗31。（TTSB-ASR-25-11-003）",
+          "section": "4.1 改善建議",
+          "page_hint": "第4章"
+        }
+      ]
+    },
+    {
+      "card_id": "pc3",
+      "problem_statement": "Possible inadvertent left brake application during touchdown led to left wheel lock, tire dragging, and tire blowout during rollout.",
+      "system_domain": "operation",
+      "flight_phase": "landing",
+      "scenario": {
+        "flight_phase": "landing",
+        "weather": "本次事故與天氣因素無關",
+        "mission_type": "",
+        "airport_env": "跑道落地後滾行",
+        "description": "落地時可能誤觸左煞車踏板，觸地瞬間煞車作用導致左主輪無法轉動，拖行磨穿後爆胎。"
+      },
+      "assets": [
+        {
+          "name": "Left main wheel tire",
+          "asset_type": "landing_gear",
+          "system_domain": "landing_gear",
+          "description": "左主輪輪胎（胎面橡膠及編織層）"
+        },
+        {
+          "name": "Left main wheel brake system (caliper/pressure)",
+          "asset_type": "system",
+          "system_domain": "hydraulic",
+          "description": "左主輪煞車壓力作用於煞車制動鉗"
+        },
+        {
+          "name": "Rudder pedals and brake pedals",
+          "asset_type": "system",
+          "system_domain": "flight_control",
+          "description": "蹬舵操作中可能觸動左煞車踏板"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Allow wheel rotation on touchdown before commanded braking",
+          "system_domain": "landing_gear",
+          "description": "觸地後主輪正常轉動以避免輪胎拖行"
+        },
+        {
+          "name": "Apply braking only when intended by pilot",
+          "system_domain": "flight_control",
+          "description": "避免蹬舵時誤觸煞車造成非預期制動"
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Inadvertent brake pedal activation during rudder input (possible)",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "操控駕駛員可能於蹬舵操作中觸動左煞車踏板"
+        },
+        {
+          "name": "Left main wheel locked at touchdown",
+          "mode_class": "loss",
+          "system_domain": "hydraulic",
+          "description": "左主輪煞車壓力於觸地時作用致左主輪無法轉動"
+        },
+        {
+          "name": "Tire tread and ply abrasion leading to blowout",
+          "mode_class": "structural_damage",
+          "system_domain": "landing_gear",
+          "description": "拖行磨穿進而爆胎"
+        }
+      ],
+      "effects": [
+        {
+          "name": "Left main tire blowout during rollout",
+          "effect_level": "system",
+          "description": "落地滾行時左主輪爆胎"
+        },
+        {
+          "name": "Aircraft stopped on runway",
+          "effect_level": "mission",
+          "description": "爆胎後停止於跑道上"
+        }
+      ],
+      "causes": [
+        {
+          "name": "Pilot foot input coupling between rudder and brake (possible)",
+          "cause_type": "human",
+          "description": "蹬舵操作中可能誤觸煞車踏板造成非預期制動"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Landing and braking technique training",
+          "control_type": "training",
+          "status": "recommended",
+          "description": "改善建議要求加強進場落地操作訓練與考驗（包含煞車使用等）"
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "加強飛航組員進場落地操作之訓練與考驗，以提升其操作熟練度。",
+          "target_org": "安捷航空股份有限公司",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        },
+        {
+          "text": "督導安捷強化「疑似重落地」之監控與通報機制，並加強飛航組員進場落地操作之訓練與考驗。",
+          "target_org": "交通部民用航空局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Left main tire blowout",
+          "event_type": "failure",
+          "timestamp_text": "落地滾行時",
+          "description": "左主輪爆胎，隨後停止於跑道上"
+        }
+      ],
+      "findings": [
+        {
+          "text": "該機落地時，操控駕駛員可能於蹬舵操作中觸動左煞車踏板，致左主輪煞車壓力於觸地時作用於煞車制動鉗，致左主輪無法轉動，胎面橡膠及編織層於跑道上拖行過程中磨穿進而爆胎。",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "跑道落地滾行時，發生左主輪爆胎，隨後停止於跑道上，無人員傷亡。",
+          "section": "事實摘要/事件經過段落",
+          "page_hint": ""
+        },
+        {
+          "quote": "該機落地時，操控駕駛員可能於蹬舵操作中觸動左煞車踏板，致左主輪煞車壓力於觸地時作用於煞車制動鉗，致左主輪無法轉動，胎面橡膠及編織層於跑道上拖行過程中磨穿進而爆胎。",
+          "section": "3.2 與風險有關之調查發現",
+          "page_hint": "第3章"
+        }
+      ]
+    },
+    {
+      "card_id": "pc4",
+      "problem_statement": "Limited training resources and irregular EMS operations reduced crew flight hours and proficiency, especially for pilots transitioning from large aircraft, increasing risk during approach and landing operations.",
+      "system_domain": "operation",
+      "flight_phase": "approach",
+      "scenario": {
+        "flight_phase": "approach",
+        "weather": "",
+        "mission_type": "EMS（緊急醫療服務）任務",
+        "airport_env": "",
+        "description": "缺乏模擬機、機隊規模限制與EMS任務不可預期導致飛行時數偏低與間隔不規律，影響進場落地操作熟練度維持。"
+      },
+      "assets": [
+        {
+          "name": "Pilot landing technique proficiency",
+          "asset_type": "other",
+          "system_domain": "operation",
+          "description": "速度控制、仰轉操作、落地姿態及煞車使用等操作熟練度"
+        },
+        {
+          "name": "Training capability (simulator/FTD availability)",
+          "asset_type": "system",
+          "system_domain": "operation",
+          "description": "P2012型機缺乏模擬機；訓練與考驗時機受限"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Maintain stabilized approach and correct landing technique",
+          "system_domain": "operation",
+          "description": "進場落地階段之速度控制、仰轉、姿態與煞車使用"
+        },
+        {
+          "name": "Provide recurrent training to sustain proficiency",
+          "system_domain": "safety_management",
+          "description": "以訓練/考驗維持飛航組員操作熟練度"
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Low flight hours and irregular intervals reduce proficiency",
+          "mode_class": "degradation",
+          "system_domain": "operation",
+          "description": "飛行時數偏低、任務間隔缺乏規律，影響熟練度維持"
+        },
+        {
+          "name": "Insufficient training opportunities due to lack of simulator and fleet size constraints",
+          "mode_class": "degradation",
+          "system_domain": "operation",
+          "description": "缺乏模擬機與機隊規模限制，訓練與考驗時機受限"
+        },
+        {
+          "name": "Incomplete adaptation to P2012 landing characteristics",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "上線初期於進場落地之速度控制、仰轉、姿態及煞車使用等尚未完全適應"
+        }
+      ],
+      "effects": [
+        {
+          "name": "Increased likelihood of approach/landing safety events",
+          "effect_level": "safety",
+          "description": "熟練度不足提升進場落地階段相關安全事件再發生風險"
+        }
+      ],
+      "causes": [
+        {
+          "name": "EMS mission unpredictability and low frequency",
+          "cause_type": "organizational",
+          "description": "EMS任務不可預期、頻率不定導致訓練/飛行時數不足與間隔不規律"
+        },
+        {
+          "name": "Lack of simulator for P2012 type",
+          "cause_type": "organizational",
+          "description": "P2012型機缺乏模擬機，限制術科訓練與考驗"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Enhanced approach and landing training and checking",
+          "control_type": "training",
+          "status": "recommended",
+          "description": "加強進場落地操作之訓練與考驗以提升操作熟練度"
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "加強飛航組員進場落地操作之訓練與考驗，以提升其操作熟練度。",
+          "target_org": "安捷航空股份有限公司",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        },
+        {
+          "text": "督導安捷強化「疑似重落地」之監控與通報機制，並加強飛航組員進場落地操作之訓練與考驗。",
+          "target_org": "交通部民用航空局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Evidence of adaptation issues in landing phase from fleet G1000 data review",
+          "event_type": "other",
+          "timestamp_text": "自交機以來（回顧性檢視）",
+          "description": "檢視G1000資料顯示上線初期於進場落地操作多面向存在尚未完全適應情形"
+        }
+      ],
+      "findings": [
+        {
+          "text": "受限於 P2012 型機缺乏模擬機與安捷機隊規模，以及緊急醫療服務任務具不可預期及頻率不定之特性，致使飛航組員飛行時數偏低，任務間隔缺乏規律，影響該型機飛行操作熟練度之維持，此狀況以原操作大型飛機轉訓該型機之飛航組員，尤為明顯。",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "受限於 P2012 型機缺乏模擬機與安捷機隊規模，以及緊急醫療服務任務具不可預期及頻率不定之特性，致使飛航組員飛行時數偏低，任務間隔缺乏規律，影響該型機飛行操作熟練度之維持，此狀況以原操作大型飛機轉訓該型機之飛航組員，尤為明顯。",
+          "section": "3.2 與風險有關之調查發現",
+          "page_hint": "第3章"
+        },
+        {
+          "quote": "安捷自 P2012 機隊成立以來，招募之飛航組員在上線初期，於進場落地階段之速度控制、仰轉操作、落地姿態及煞車使用等方面，存在尚未完全適應之情形。",
+          "section": "訓練與熟練度討論段落（摘錄）",
+          "page_hint": ""
+        },
+        {
+          "quote": "綜上所述，安捷宜強化飛航組員進場落地操作之訓練與考驗，提升並維持飛航組員對該型機飛行操作熟練度，以減低進場落地階段相關安全事件之再發生。",
+          "section": "訓練與熟練度討論段落（摘錄）",
+          "page_hint": ""
+        },
+        {
+          "quote": "加強飛航組員進場落地操作之訓練與考驗，以提升其操作熟練度 30 。（TTSB-ASR-25-11-002）",
+          "section": "4.1 改善建議",
+          "page_hint": "第4章"
+        }
+      ]
+    }
+  ]
+}

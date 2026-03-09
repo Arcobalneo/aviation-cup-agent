@@ -1,0 +1,370 @@
+{
+  "source_id": "ntsb_usair1549_2009",
+  "source_url": "https://www.ntsb.gov/investigations/Pages/DCA09MA026.aspx",
+  "model": "openai/gpt-5.2",
+  "generated_at": "2026-03-09T07:56:32Z",
+  "case": {
+    "title": "US Airways flight 1549 dual-engine bird-strike ditching accident",
+    "agency": "NTSB",
+    "language": "en",
+    "report_type": "accident",
+    "event_date": "2009-01-15",
+    "publish_date": "2010-05-04",
+    "aircraft_model": "Airbus A320-214",
+    "operator": "US Airways",
+    "flight_phase": "initial_climb",
+    "severity": "accident",
+    "summary": "Flock of birds ingested into both engines caused near-total dual-engine thrust loss shortly after takeoff, leading to ditching on the Hudson River with serious injuries and substantial aircraft damage."
+  },
+  "problem_cards": [
+    {
+      "card_id": "pc1",
+      "problem_statement": "Large bird ingestion into both engines caused near-total dual-engine thrust loss and forced ditching on the Hudson River.",
+      "system_domain": "propulsion",
+      "flight_phase": "initial_climb",
+      "scenario": {
+        "flight_phase": "initial_climb",
+        "weather": "",
+        "mission_type": "Scheduled passenger flight en route from LGA to CLT",
+        "airport_env": "Departed LaGuardia Airport; ditching on Hudson River about 8.5 miles from LGA",
+        "description": "About 2 minutes after departure, the airplane encountered a flock of birds, experienced an almost complete loss of thrust in both engines, and was subsequently ditched on the Hudson River."
+      },
+      "assets": [
+        {
+          "name": "Airbus A320-214",
+          "asset_type": "aircraft",
+          "system_domain": "other",
+          "description": "US Airways flight 1549 aircraft."
+        },
+        {
+          "name": "Engine 1 (left) and Engine 2 (right)",
+          "asset_type": "engine",
+          "system_domain": "propulsion",
+          "description": "Both engines experienced bird ingestion and near-total thrust loss."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Provide engine thrust",
+          "system_domain": "propulsion",
+          "description": "Engines generate thrust to sustain flight."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Dual-engine thrust loss after bird ingestion",
+          "mode_class": "loss",
+          "system_domain": "propulsion",
+          "description": "Ingestion of large birds into each engine resulted in an almost total loss of thrust in both engines."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Forced ditching on Hudson River",
+          "effect_level": "mission",
+          "description": "Loss of thrust in both engines led to a water landing/ditching."
+        },
+        {
+          "name": "Aircraft substantially damaged; serious injuries",
+          "effect_level": "safety",
+          "description": "The airplane was substantially damaged; one flight attendant and four passengers were seriously injured."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Ingestion of large birds into each engine",
+          "cause_type": "environmental",
+          "description": "Encounter with a flock of birds leading to ingestion in both engines."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Engine bird-ingestion certification testing",
+          "control_type": "design",
+          "status": "unknown",
+          "description": "Identified as a safety issue discussed in the report; effectiveness not stated in excerpt."
+        },
+        {
+          "name": "Wildlife hazard mitigation",
+          "control_type": "procedure",
+          "status": "unknown",
+          "description": "Identified as a safety issue discussed in the report; specifics not stated in excerpt."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Encountered a flock of birds",
+          "event_type": "environment",
+          "timestamp_text": "About 2 minutes after departure",
+          "description": "Aircraft encountered birds shortly after takeoff."
+        },
+        {
+          "name": "Almost complete loss of thrust in both engines",
+          "event_type": "failure",
+          "timestamp_text": "After encountering birds",
+          "description": "Near-total thrust loss occurred in both engines."
+        },
+        {
+          "name": "Ditched on the Hudson River",
+          "event_type": "impact",
+          "timestamp_text": "",
+          "description": "Aircraft was ditched on the river about 8.5 miles from LGA."
+        },
+        {
+          "name": "Evacuation via forward and overwing exits",
+          "event_type": "crew_action",
+          "timestamp_text": "",
+          "description": "Passengers and crew evacuated using forward and overwing exits."
+        }
+      ],
+      "findings": [
+        {
+          "text": "The probable cause of this accident was the ingestion of large birds into each engine, which resulted in an almost total loss of thrust in both engines and the subsequent ditching on the Hudson River.",
+          "finding_class": "direct_cause",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "experienced an almost complete loss of thrust in both engines after encountering a flock of birds and was subsequently ditched on the Hudson River",
+          "section": "What Happened",
+          "page_hint": ""
+        },
+        {
+          "quote": "The probable cause of this accident was the ingestion of large birds into each engine, which resulted in an almost total loss of thrust in both engines and the subsequent ditching on the Hudson River.",
+          "section": "What We Found",
+          "page_hint": ""
+        },
+        {
+          "quote": "One flight attendant and four passengers were seriously injured, and the airplane was substantially damaged.",
+          "section": "What Happened",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc2",
+      "problem_statement": "Ditching certification approval did not validate whether pilots could meet ditching parameters without engine thrust, contributing to fuselage damage and aft slide/raft unavailability.",
+      "system_domain": "safety_management",
+      "flight_phase": "approach",
+      "scenario": {
+        "flight_phase": "approach",
+        "weather": "",
+        "mission_type": "Emergency ditching following dual-engine thrust loss",
+        "airport_env": "Ditching on Hudson River near New York City",
+        "description": "Certification and operational validation issues affected ditching outcomes, contributing to fuselage damage and unavailability of aft slide/rafts."
+      },
+      "assets": [
+        {
+          "name": "Ditching certification / operational validation process",
+          "asset_type": "system",
+          "system_domain": "safety_management",
+          "description": "Regulatory approval and validation of airplane ditching certification parameters."
+        },
+        {
+          "name": "Aft slide/rafts",
+          "asset_type": "other",
+          "system_domain": "other",
+          "description": "Aft slide/rafts became unavailable due to fuselage damage."
+        },
+        {
+          "name": "Fuselage",
+          "asset_type": "structure",
+          "system_domain": "airframe_structure",
+          "description": "Sustained damage during ditching sequence."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Validate ditching certification parameters for realistic conditions",
+          "system_domain": "safety_management",
+          "description": "Ensure ditching certification considers pilot ability to attain parameters in relevant failure conditions."
+        },
+        {
+          "name": "Provide usable evacuation flotation devices (slide/rafts)",
+          "system_domain": "other",
+          "description": "Slide/rafts should be available for post-ditch evacuation/survivability."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Ditching certification approved without validating no-thrust ditching attainability",
+          "mode_class": "other",
+          "system_domain": "safety_management",
+          "description": "Approval occurred without determining whether pilots could attain ditching parameters without engine thrust."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Fuselage damage",
+          "effect_level": "system",
+          "description": "Contributed to damage to the fuselage during ditching."
+        },
+        {
+          "name": "Aft slide/rafts unavailable",
+          "effect_level": "safety",
+          "description": "Fuselage damage contributed to the unavailability of the aft slide/rafts."
+        }
+      ],
+      "causes": [
+        {
+          "name": "FAA approval of ditching certification without determining no-thrust attainability",
+          "cause_type": "regulatory",
+          "description": "Regulatory approval process did not determine whether pilots could attain ditching parameters without engine thrust."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Validation of operational procedures and requirements for airplane ditching certification",
+          "control_type": "oversight",
+          "status": "unknown",
+          "description": "Listed as a safety issue discussed in the report; corrective status not provided in excerpt."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Aft slide/rafts unavailable",
+          "event_type": "system_state",
+          "timestamp_text": "",
+          "description": "Aft slide/rafts were unavailable due to fuselage damage."
+        }
+      ],
+      "findings": [
+        {
+          "text": "Contributing to the fuselage damage and resulting unavailability of the aft slide/rafts were (1) the Federal Aviation Administration’s (FAA) approval of ditching certification without determining whether pilots could attain the ditching parameters without engine thrust",
+          "finding_class": "management_cause",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Contributing to the fuselage damage and resulting unavailability of the aft slide/rafts were (1) the Federal Aviation Administration’s (FAA) approval of ditching certification without determining whether pilots could attain the ditching parameters without engine thrust",
+          "section": "What We Found",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc3",
+      "problem_statement": "Insufficient ditching training/guidance and emergency task saturation contributed to difficulty maintaining intended airspeed on final, contributing to fuselage damage and aft slide/raft unavailability.",
+      "system_domain": "operation",
+      "flight_phase": "approach",
+      "scenario": {
+        "flight_phase": "approach",
+        "weather": "",
+        "mission_type": "Emergency ditching following dual-engine thrust loss",
+        "airport_env": "Approach to Hudson River ditching area",
+        "description": "During the emergency, lack of training/guidance and task saturation affected airspeed control on final approach, contributing to fuselage damage and aft slide/raft unavailability."
+      },
+      "assets": [
+        {
+          "name": "Flight crew",
+          "asset_type": "other",
+          "system_domain": "operation",
+          "description": "Pilots managing emergency and final approach to ditching."
+        },
+        {
+          "name": "Industry ditching training and guidance",
+          "asset_type": "system",
+          "system_domain": "operation",
+          "description": "Training/guidance for flight crews on ditching techniques."
+        },
+        {
+          "name": "Fuselage",
+          "asset_type": "structure",
+          "system_domain": "airframe_structure",
+          "description": "Sustained damage associated with ditching sequence."
+        },
+        {
+          "name": "Aft slide/rafts",
+          "asset_type": "other",
+          "system_domain": "other",
+          "description": "Became unavailable due to fuselage damage."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Maintain target airspeed on final approach",
+          "system_domain": "operation",
+          "description": "Control airspeed during final approach/ditching."
+        },
+        {
+          "name": "Provide crew training and guidance for ditching techniques",
+          "system_domain": "operation",
+          "description": "Prepare flight crews to execute ditching techniques under emergency conditions."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Lack of flight crew training and guidance on ditching techniques",
+          "mode_class": "other",
+          "system_domain": "operation",
+          "description": "Industry lacked training and guidance on ditching techniques."
+        },
+        {
+          "name": "Airspeed control difficulty on final due to task saturation",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Captain had difficulty maintaining intended airspeed on final approach due to emergency task saturation."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Fuselage damage",
+          "effect_level": "system",
+          "description": "Contributed to fuselage damage during ditching."
+        },
+        {
+          "name": "Aft slide/rafts unavailable",
+          "effect_level": "safety",
+          "description": "Resulting unavailability of the aft slide/rafts."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Lack of industry ditching training and guidance",
+          "cause_type": "organizational",
+          "description": "Absence of training/guidance contributed to ditching execution challenges."
+        },
+        {
+          "name": "Emergency task saturation",
+          "cause_type": "human",
+          "description": "High workload from the emergency situation affected the captain's ability to maintain intended airspeed."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Dual-engine failure and ditching training",
+          "control_type": "training",
+          "status": "unknown",
+          "description": "Identified as a safety issue discussed in the report; effectiveness not stated in excerpt."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Difficulty maintaining intended airspeed on final approach",
+          "event_type": "crew_action",
+          "timestamp_text": "Final approach",
+          "description": "Captain experienced difficulty maintaining intended airspeed due to task saturation."
+        }
+      ],
+      "findings": [
+        {
+          "text": "Contributing to the fuselage damage and resulting unavailability of the aft slide/rafts were ... (2) the lack of industry flight crew training and guidance on ditching techniques, and (3) the captain’s resulting difficulty maintaining his intended airspeed on final approach due to the task saturation resulting from the emergency situation.",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Contributing to the fuselage damage and resulting unavailability of the aft slide/rafts were ... (2) the lack of industry flight crew training and guidance on ditching techniques, and (3) the captain’s resulting difficulty maintaining his intended airspeed on final approach due to the task saturation resulting from the emergency situation.",
+          "section": "What We Found",
+          "page_hint": ""
+        }
+      ]
+    }
+  ]
+}

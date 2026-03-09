@@ -1,0 +1,433 @@
+{
+  "source_id": "caac_yaxin_helicopter_2025",
+  "source_url": "https://www.caac.gov.cn/XWZX/HYDT/202512/t20251215_229409.html",
+  "model": "openai/gpt-5.2",
+  "generated_at": "2026-03-09T07:50:02Z",
+  "case": {
+    "title": "新疆亚心通用航空有限公司“9·5”布尔津县窝依莫克镇附近失控坠地较大事故调查处理报告",
+    "agency": "CAAC",
+    "language": "zh",
+    "report_type": "investigation_report",
+    "event_date": "2024-09-05",
+    "publish_date": "2025-12-15",
+    "aircraft_model": "Airbus Helicopters AS350B3",
+    "operator": "新疆亚心通用航空有限公司",
+    "flight_phase": "unknown",
+    "severity": "major_accident",
+    "summary": "AS350B3直升机执行调机飞行任务时坠毁，造成3人死亡；报告指出液压系统失效为直接原因，未经批准违规起飞为重要原因，并认定存在组织管理责任原因。"
+  },
+  "problem_cards": [
+    {
+      "card_id": "pc1",
+      "problem_statement": "Hydraulic system failure led to loss of control and ground impact.",
+      "system_domain": "hydraulic",
+      "flight_phase": "unknown",
+      "scenario": {
+        "flight_phase": "unknown",
+        "weather": "",
+        "mission_type": "Ferry flight (调机飞行任务)",
+        "airport_env": "布尔津县窝依莫克镇附近",
+        "description": "AS350B3/B-70ZU号直升机执行调机任务过程中失控坠地。"
+      },
+      "assets": [
+        {
+          "name": "Hydraulic system",
+          "asset_type": "system",
+          "system_domain": "hydraulic",
+          "description": "直升机液压系统。"
+        },
+        {
+          "name": "Helicopter AS350B3 (B-70ZU)",
+          "asset_type": "rotorcraft",
+          "system_domain": "other",
+          "description": "新疆亚心通航AS350B3/B-70ZU号直升机。"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Provide hydraulic power for aircraft control/actuation",
+          "system_domain": "hydraulic",
+          "description": "为飞行操纵/作动提供液压支持（报告未细述具体作动系统）。"
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Hydraulic system failure",
+          "mode_class": "loss",
+          "system_domain": "hydraulic",
+          "description": "液压系统失效。"
+        },
+        {
+          "name": "Loss of control",
+          "mode_class": "other",
+          "system_domain": "operation",
+          "description": "飞行中失控导致坠地。"
+        }
+      ],
+      "effects": [
+        {
+          "name": "Ground impact / crash",
+          "effect_level": "safety",
+          "description": "直升机坠毁。"
+        },
+        {
+          "name": "Fatal injuries to occupants",
+          "effect_level": "safety",
+          "description": "机上3人死亡。"
+        }
+      ],
+      "causes": [
+        {
+          "name": "Hydraulic system failed (direct cause per report)",
+          "cause_type": "technical",
+          "description": "报告明确将液压系统失效认定为事故直接原因，未在摘录中给出失效机理。"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Maintenance release (return-to-service) control",
+          "control_type": "maintenance",
+          "status": "ineffective",
+          "description": "报告认定维修放行人员对事故发生承担直接责任，但摘录未给出其如何导致液压失效的技术链条。"
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Helicopter crashed near Woyimoke Town, Burqin County",
+          "event_type": "impact",
+          "timestamp_text": "2024-09-05",
+          "description": "执行调机飞行任务时坠毁。"
+        },
+        {
+          "name": "Three fatalities",
+          "event_type": "other",
+          "timestamp_text": "2024-09-05",
+          "description": "事故造成机上3人死亡。"
+        }
+      ],
+      "findings": [
+        {
+          "text": "直升机液压系统失效是事故的直接原因。",
+          "finding_class": "direct_cause",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "根据《报告》，直升机液压系统失效是事故的直接原因",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        },
+        {
+          "quote": "2025年9月5日,新疆亚心通用航空有限公司(以下简称“亚心通航”)AS350B3/B-70ZU号直升机执行调机飞行任务时在布尔津县窝依莫克镇附近坠毁，事故造成机上3人死亡。",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        },
+        {
+          "quote": "根据调查结果，维修放行人员对事故发生承担直接责任；",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc2",
+      "problem_statement": "Unauthorized takeoff (flight without approval/flight plan not filed) increased operational risk and contributed to the accident.",
+      "system_domain": "operation",
+      "flight_phase": "takeoff",
+      "scenario": {
+        "flight_phase": "takeoff",
+        "weather": "",
+        "mission_type": "Ferry flight (调机飞行任务)",
+        "airport_env": "",
+        "description": "机组在飞行计划未申报/未经批准情况下执行调机任务并起飞。"
+      },
+      "assets": [
+        {
+          "name": "Flight plan filing and approval process",
+          "asset_type": "system",
+          "system_domain": "operation",
+          "description": "通航飞行计划申报与批准流程。"
+        },
+        {
+          "name": "Captain (PIC)",
+          "asset_type": "other",
+          "system_domain": "operation",
+          "description": "当班机长，负有航前职责。"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Obtain flight approval and file flight plan before departure",
+          "system_domain": "operation",
+          "description": "起飞前完成飞行计划申报并获得批准。"
+        },
+        {
+          "name": "Perform preflight responsibilities",
+          "system_domain": "operation",
+          "description": "机长履行航前职责，确保合规放行与运行条件满足。"
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Unauthorized takeoff",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "未经批准违规起飞。"
+        },
+        {
+          "name": "Flight plan not filed",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "飞行计划未申报即执行调机任务。"
+        }
+      ],
+      "effects": [
+        {
+          "name": "Regulatory non-compliance / illegal flight risk",
+          "effect_level": "mission",
+          "description": "形成违规经营和非法飞行风险背景。"
+        },
+        {
+          "name": "Contributed to accident occurrence",
+          "effect_level": "safety",
+          "description": "报告将其认定为导致事故的重要原因。"
+        }
+      ],
+      "causes": [
+        {
+          "name": "Captain did not fulfill preflight duties",
+          "cause_type": "human",
+          "description": "报告指出机长在飞行计划未申报情况下执行任务，属于航前职责履行不到位。"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Flight plan submission requirement",
+          "control_type": "procedure",
+          "status": "ineffective",
+          "description": "存在飞行计划未申报仍执行任务的情况。"
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "推动实现对传统通航飞行动态的全口径、全天候、全覆盖。",
+          "target_org": "民航局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        },
+        {
+          "text": "加强对景区空中游览等重点区域的现场检查核实，依法从严打击超范围经营、违规取酬和非法飞行。",
+          "target_org": "民航局及地方相关部门",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Captain conducted ferry mission without filing flight plan",
+          "event_type": "crew_action",
+          "timestamp_text": "",
+          "description": "机长在飞行计划未申报情况下执行调机任务。"
+        },
+        {
+          "name": "Unauthorized takeoff",
+          "event_type": "crew_action",
+          "timestamp_text": "",
+          "description": "未经批准违规起飞。"
+        }
+      ],
+      "findings": [
+        {
+          "text": "未经批准违规起飞是导致事故的重要原因。",
+          "finding_class": "probable_cause_related",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "机长在飞行计划未申报的情况下执行调机任务，承担航前职责履行不到位责任。",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "根据《报告》，直升机液压系统失效是事故的直接原因，未经批准违规起飞是导致事故的重要原因。",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        },
+        {
+          "quote": "机长在飞行计划未申报的情况下执行调机任务，承担航前职责履行不到位责任。",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        },
+        {
+          "quote": "重点整治直升机高风险作业、通航应急救援飞行动态监控、通航违规经营和非法飞行、全国通航飞行计划与动态信息监视等问题。",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc3",
+      "problem_statement": "Organizational and management failures contributed to the accident and enabled unsafe operations/maintenance release.",
+      "system_domain": "safety_management",
+      "flight_phase": "unknown",
+      "scenario": {
+        "flight_phase": "unknown",
+        "weather": "",
+        "mission_type": "General aviation operations",
+        "airport_env": "",
+        "description": "报告将事故定性为包含组织管理责任原因，并追究公司管理层与监管责任。"
+      },
+      "assets": [
+        {
+          "name": "Operator safety management and compliance system",
+          "asset_type": "system",
+          "system_domain": "safety_management",
+          "description": "公司运行与维修管理、合规与安全责任体系。"
+        },
+        {
+          "name": "Maintenance release personnel",
+          "asset_type": "other",
+          "system_domain": "maintenance",
+          "description": "维修放行人员（报告认定其承担直接责任）。"
+        },
+        {
+          "name": "Company accountable executives",
+          "asset_type": "other",
+          "system_domain": "safety_management",
+          "description": "公司法人/总经理兼运行副总、维修副总兼维修主管。"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Ensure maintenance release meets airworthiness and safety requirements",
+          "system_domain": "maintenance",
+          "description": "维修放行把关，确保航空器处于安全可用状态。"
+        },
+        {
+          "name": "Ensure organizational control and compliance",
+          "system_domain": "safety_management",
+          "description": "公司管理层对运行与维修实施管理控制，防止违规运行。"
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Inadequate maintenance release control",
+          "mode_class": "maintenance_error",
+          "system_domain": "maintenance",
+          "description": "维修放行人员被认定对事故发生承担直接责任（摘录未说明具体错误内容）。"
+        },
+        {
+          "name": "Management control deficiencies",
+          "mode_class": "other",
+          "system_domain": "safety_management",
+          "description": "公司管理层被认定承担主要/次要管理责任，事故性质包含组织管理责任原因。"
+        }
+      ],
+      "effects": [
+        {
+          "name": "Unsafe conditions persisted leading to major accident",
+          "effect_level": "safety",
+          "description": "构成较大事故并造成3人死亡。"
+        },
+        {
+          "name": "Regulatory enforcement actions",
+          "effect_level": "mission",
+          "description": "罚款、吊销经营许可证、信用管理、移交涉嫌犯罪线索等。"
+        }
+      ],
+      "causes": [
+        {
+          "name": "Operator organizational management responsibility factors",
+          "cause_type": "organizational",
+          "description": "报告明确指出事故构成“组织管理责任原因”的通用航空较大事故，并明确管理层责任分配。"
+        }
+      ],
+      "controls": [
+        {
+          "name": "Regulatory oversight and accountability mechanisms",
+          "control_type": "safety_management",
+          "status": "recommended",
+          "description": "事故后启动行政处罚、监管问责和行刑衔接，并强调专项整治、隐患排查、网格化管理等。"
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "部署开展通航企业安全生产事故隐患集中排查整治行动。",
+          "target_org": "民航局/各地区管理局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        },
+        {
+          "text": "对通航企业实行网格化管理，确保安全状态可控。",
+          "target_org": "民航各地区管理局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        },
+        {
+          "text": "严控通航企业的准入门槛。",
+          "target_org": "民航局",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Accident classified as major GA accident with organizational management responsibility factors",
+          "event_type": "other",
+          "timestamp_text": "",
+          "description": "报告定性为组织管理责任原因的通用航空较大事故。"
+        },
+        {
+          "name": "Maintenance release personnel assigned direct responsibility",
+          "event_type": "other",
+          "timestamp_text": "",
+          "description": "调查结果明确维修放行人员承担直接责任。"
+        },
+        {
+          "name": "Company executives assigned management responsibility",
+          "event_type": "other",
+          "timestamp_text": "",
+          "description": "公司法人/总经理兼运行副总承担主要管理责任；维修副总兼维修主管承担次要管理责任。"
+        },
+        {
+          "name": "Administrative penalties and license revocation initiated",
+          "event_type": "other",
+          "timestamp_text": "",
+          "description": "对公司罚款并吊销通航经营许可证等。"
+        }
+      ],
+      "findings": [
+        {
+          "text": "根据航空器损伤和人员伤亡情况，构成一起组织管理责任原因的通用航空较大事故。",
+          "finding_class": "management_cause",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "根据调查结果，维修放行人员对事故发生承担直接责任；公司法人、总经理兼运行副总对事故发生承担主要管理责任；公司维修副总兼维修主管对事故发生承担次要管理责任。",
+          "finding_class": "management_cause",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "根据航空器损伤和人员伤亡情况，构成一起组织管理责任原因的通用航空较大事故。",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        },
+        {
+          "quote": "根据调查结果，维修放行人员对事故发生承担直接责任；公司法人、总经理兼运行副总对事故发生承担主要管理责任；公司维修副总兼维修主管对事故发生承担次要管理责任；",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        },
+        {
+          "quote": "民航监管部门已按程序启动本次事故的行政处罚、监管问责和行刑衔接工作，包括对公司处以累计189万元罚款并吊销通航经营许可证、对公司法人周某处2024年收入60%的罚款并实施民航行业信用管理、对其涉嫌犯罪的线索依法向自治区公安部门移交，对公司维修副总张某处 2024年年收入百分之四十的罚款。",
+          "section": "Cleaned Text",
+          "page_hint": ""
+        }
+      ]
+    }
+  ]
+}

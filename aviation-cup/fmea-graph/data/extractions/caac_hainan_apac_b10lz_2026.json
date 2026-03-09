@@ -1,0 +1,543 @@
+{
+  "source_id": "caac_hainan_apac_b10lz_2026",
+  "source_url": "http://xn.caac.gov.cn/XN_XXGK/XN_TZGG/202602/P020260213396734742191.pdf",
+  "model": "openai/gpt-5.2",
+  "generated_at": "2026-03-09T07:54:06Z",
+  "case": {
+    "title": "海南亚太通用航空有限公司“6·20”B-10LZ号机在那曲市比如县夏曲镇空中失控失速坠毁较大事故调查处理报告",
+    "agency": "CAAC",
+    "language": "zh",
+    "report_type": "investigation_report",
+    "event_date": "2025-06-20",
+    "publish_date": "2026-02-13",
+    "aircraft_model": "C90GTi",
+    "operator": "海南亚太通用航空有限公司（亚太通航）",
+    "flight_phase": "cruise",
+    "severity": "accident",
+    "summary": "作业区飞行中进入有威胁云团，发生失速且未及时改出，坠毁致3人死亡，最大可能原因与云中严重结冰有关，并暴露公司风险评估与培训不足。"
+  },
+  "problem_cards": [
+    {
+      "card_id": "pc1",
+      "problem_statement": "Crew did not avoid threatening cloud while operating VFR in work area, leading to loss of control and crash.",
+      "system_domain": "operation",
+      "flight_phase": "cruise",
+      "scenario": {
+        "flight_phase": "cruise",
+        "weather": "Clouds with precipitation; threatening cloud mass encountered in high-altitude plateau area",
+        "mission_type": "Scientific experiment mission (7th sortie)",
+        "airport_env": "Work area near Nagqu, Tibet (high plateau environment)",
+        "description": "Aircraft entered dark cloud during work-area operations conducted as visual flight; warnings occurred and aircraft impacted terrain."
+      },
+      "assets": [
+        {
+          "name": "Aircraft B-10LZ (C90GTi)",
+          "asset_type": "aircraft",
+          "system_domain": "other",
+          "description": "General aviation aircraft conducting scientific experiment work-area operations."
+        },
+        {
+          "name": "Flight crew",
+          "asset_type": "other",
+          "system_domain": "operation",
+          "description": "Captain and first officer performing visual operations in work area."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Weather threat recognition and avoidance (cloud avoidance)",
+          "system_domain": "operation",
+          "description": "Identify threatening weather/clouds and perform avoidance (绕飞) during visual flight."
+        },
+        {
+          "name": "Comply with VFR requirements in work area",
+          "system_domain": "operation",
+          "description": "Maintain visual flight requirements when operating VFR in the work area."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Inadequate weather threat recognition",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Crew did not accurately identify threat level of encountered weather in high plateau region."
+        },
+        {
+          "name": "Failure to avoid threatening cloud",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Crew did not maneuver to avoid threatening cloud mass (未对有威胁的云团实施绕飞)."
+        },
+        {
+          "name": "Noncompliance with VFR requirements",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "When operating VFR in work area, VFR requirements were not strictly followed."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Entry into cloud during operations",
+          "effect_level": "system",
+          "description": "Aircraft flew into a dark cloud, reducing/negating visual conditions."
+        },
+        {
+          "name": "Loss of control / stall and crash",
+          "effect_level": "safety",
+          "description": "Aircraft stalled in cloud and crashed, resulting in fatalities and aircraft destruction."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Insufficient understanding of high-plateau meteorological conditions",
+          "cause_type": "human",
+          "description": "Crew lacked adequate understanding of high plateau weather conditions and threat levels."
+        }
+      ],
+      "controls": [
+        {
+          "name": "VFR operating rules compliance",
+          "control_type": "procedure",
+          "status": "ineffective",
+          "description": "VFR requirements in work area were not strictly executed."
+        },
+        {
+          "name": "Weather avoidance (绕飞) risk control measures",
+          "control_type": "procedure",
+          "status": "ineffective",
+          "description": "Risk control measures for avoiding threatening cloud were not implemented."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "亚太通航依据《航空器驾驶员训练指南-复杂状态预防和改出训练》（AC-91-FS-2015-30）等文件的要求，加强机组成员复杂状态预防及改出训练，尤其在预防和改出深度失速方面，开展专项培训。",
+          "target_org": "海南亚太通用航空有限公司（亚太通航）",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Aircraft entered dark cloud",
+          "event_type": "environment",
+          "timestamp_text": "15:06:21",
+          "description": "Ground witness recorded aircraft flying into gray-black cloud."
+        },
+        {
+          "name": "Impact with terrain",
+          "event_type": "impact",
+          "timestamp_text": "15:10:01",
+          "description": "Aircraft contacted ground."
+        }
+      ],
+      "findings": [
+        {
+          "text": "机组未操纵飞机避开有威胁的云团，飞机在云中失速，未能及时改出而坠毁。",
+          "finding_class": "direct_cause",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "机组对高高原地区气象条件认识存在不足，未准确识别所遭遇天气的威胁程度，在作业区目视飞行时未严格执行目视飞行要求，未对有威胁的云团实施绕飞，风险管控措施未落实到位。",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "机组未操纵飞机避开有威胁的云团，飞机在云中失速，未能及时改出而坠毁。",
+          "section": "二、原因和主要问题（一）直接原因",
+          "page_hint": ""
+        },
+        {
+          "quote": "机组对高高原地区气象条件认识存在不足，未准确识别所遭遇天气的威胁程度，在作业区目视飞行时未严格执行目视飞行要求，未对有威胁的云团实施绕飞，风险管控措施未落实到位。",
+          "section": "二、原因和主要问题（三）主要问题 1",
+          "page_hint": ""
+        },
+        {
+          "quote": "15:06:21 地面目击者拍摄到飞机正飞入灰黑色的云中。",
+          "section": "一、基本情况（一）事故发生经过",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc2",
+      "problem_statement": "Stall in cloud with warnings and autopilot disconnect; severe icing in cloud identified as the most likely stall cause; aircraft not recovered before impact.",
+      "system_domain": "other",
+      "flight_phase": "cruise",
+      "scenario": {
+        "flight_phase": "cruise",
+        "weather": "In-cloud precipitation; likely severe icing conditions",
+        "mission_type": "Scientific experiment work-area operation",
+        "airport_env": "High plateau area near Nagqu, Tibet",
+        "description": "After entering cloud, rain impact sounds, altitude deviation warning, intermittent stall warning, and autopilot disconnect were recorded; crew reported stall and urged pull-up before ground impact."
+      },
+      "assets": [
+        {
+          "name": "Autopilot system",
+          "asset_type": "system",
+          "system_domain": "avionics",
+          "description": "Autopilot disconnected automatically during event."
+        },
+        {
+          "name": "Stall warning system",
+          "asset_type": "system",
+          "system_domain": "sensor",
+          "description": "Intermittent stall warning was recorded."
+        },
+        {
+          "name": "Airframe (icing-sensitive surfaces)",
+          "asset_type": "structure",
+          "system_domain": "airframe_structure",
+          "description": "Aircraft aerodynamic surfaces potentially affected by in-cloud icing."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Maintain aerodynamic performance and prevent stall in adverse conditions",
+          "system_domain": "other",
+          "description": "Ensure sufficient lift/airspeed margin and avoid stall during operations."
+        },
+        {
+          "name": "Detect and alert stall condition",
+          "system_domain": "sensor",
+          "description": "Provide stall warning to crew when approaching stall."
+        },
+        {
+          "name": "Provide automatic flight stability/assistance",
+          "system_domain": "avionics",
+          "description": "Autopilot assists with flight path/attitude control; may disconnect under abnormal conditions."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Aircraft stall in cloud",
+          "mode_class": "loss",
+          "system_domain": "other",
+          "description": "Aircraft stalled while in cloud."
+        },
+        {
+          "name": "Failure to recover from stall in time",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Stall was not recovered before ground impact."
+        },
+        {
+          "name": "Severe icing encounter in cloud (most likely)",
+          "mode_class": "degradation",
+          "system_domain": "airframe_structure",
+          "description": "Severe icing in cloud identified as the most likely reason leading to stall."
+        },
+        {
+          "name": "Autopilot automatic disconnect",
+          "mode_class": "loss",
+          "system_domain": "avionics",
+          "description": "Autopilot automatically disengaged during event."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Altitude deviation warning",
+          "effect_level": "system",
+          "description": "Altitude deviation warning sounded in cockpit."
+        },
+        {
+          "name": "Stall warning activation",
+          "effect_level": "system",
+          "description": "Intermittent stall warning sounded."
+        },
+        {
+          "name": "Autopilot disengagement warning",
+          "effect_level": "system",
+          "description": "Autopilot disconnect warning sounded for 35 seconds."
+        },
+        {
+          "name": "Ground impact and fatalities",
+          "effect_level": "safety",
+          "description": "Aircraft impacted ground causing 3 fatalities and aircraft destruction."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Severe icing in cloud (most likely stall cause)",
+          "cause_type": "environmental",
+          "description": "Report states the most likely reason for stall was severe icing in cloud."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Training for operations in icing conditions",
+          "control_type": "training",
+          "status": "recommended",
+          "description": "Targeted training to recognize and respond to severe icing conditions."
+        },
+        {
+          "name": "Upset prevention and recovery training (including deep stall)",
+          "control_type": "training",
+          "status": "recommended",
+          "description": "Strengthen training for complex state prevention and recovery, especially deep stall."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "亚太通航依据《航空器驾驶员低温冰雪运行指南》（AC-91-FS-2013-18）等文件的要求，结合公司机型特点和作业特点，开展机组结冰条件下运行的针对性训练，保证机组能准确识别、正确应对严重结冰条件。",
+          "target_org": "海南亚太通用航空有限公司（亚太通航）",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        },
+        {
+          "text": "亚太通航依据《航空器驾驶员训练指南-复杂状态预防和改出训练》（AC-91-FS-2015-30）等文件的要求，加强机组成员复杂状态预防及改出训练，尤其在预防和改出深度失速方面，开展专项培训。",
+          "target_org": "海南亚太通用航空有限公司（亚太通航）",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Rain impact sounds recorded",
+          "event_type": "environment",
+          "timestamp_text": "15:07:42-15:09:03",
+          "description": "Cockpit voice recorded sound of raindrops striking aircraft for 1 min 21 s."
+        },
+        {
+          "name": "Altitude deviation warning sounded",
+          "event_type": "warning",
+          "timestamp_text": "15:08:14",
+          "description": "Two altitude deviation warnings sounded (1 s and 2 s)."
+        },
+        {
+          "name": "Intermittent stall warning sounded",
+          "event_type": "warning",
+          "timestamp_text": "15:08:14 onward",
+          "description": "Stall warning sounded intermittently after altitude deviation warnings."
+        },
+        {
+          "name": "Autopilot disconnect warning sounded",
+          "event_type": "warning",
+          "timestamp_text": "15:08:27-15:09:02",
+          "description": "Autopilot automatic disconnect warning lasted 35 seconds."
+        },
+        {
+          "name": "Crew callout: stall",
+          "event_type": "crew_action",
+          "timestamp_text": "15:09:01",
+          "description": "First officer said '失速了'."
+        },
+        {
+          "name": "Crew callout: still stalling",
+          "event_type": "crew_action",
+          "timestamp_text": "15:09:28",
+          "description": "First officer said '还在失速，还在失速'."
+        },
+        {
+          "name": "Crew urged pull up",
+          "event_type": "crew_action",
+          "timestamp_text": "15:09:57 onward",
+          "description": "First officer and mission personnel urgently said '拉升'."
+        },
+        {
+          "name": "Impact with terrain",
+          "event_type": "impact",
+          "timestamp_text": "15:10:01",
+          "description": "Aircraft touched ground."
+        }
+      ],
+      "findings": [
+        {
+          "text": "机组未操纵飞机避开有威胁的云团，飞机在云中失速，未能及时改出而坠毁。",
+          "finding_class": "direct_cause",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "导致飞机失速的最大可能原因为云中严重结冰。",
+          "finding_class": "probable_cause_related",
+          "confidence_level": "tentative"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "15:07:42 舱音中开始记录到雨点撞击飞机的声音，持续 1 分 21 秒。",
+          "section": "一、基本情况（一）事故发生经过",
+          "page_hint": ""
+        },
+        {
+          "quote": "15:08:14 起 驾驶舱中两次响起高度偏离警告声，分别持续 1 秒和 2 秒，之后还间断有失速警告声。",
+          "section": "一、基本情况（一）事故发生经过",
+          "page_hint": ""
+        },
+        {
+          "quote": "15:08:27 驾驶舱中开始响起自动驾驶自动脱开警告声，持续 35 秒。",
+          "section": "一、基本情况（一）事故发生经过",
+          "page_hint": ""
+        },
+        {
+          "quote": "15:09:01 副驾驶说到“失速了”。",
+          "section": "一、基本情况（一）事故发生经过",
+          "page_hint": ""
+        },
+        {
+          "quote": "导致飞机失速的最大可能原因为云中严重结冰。",
+          "section": "二、原因和主要问题（一）直接原因",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc3",
+      "problem_statement": "Operator risk assessment and hazard control for high-plateau operation were incomplete, with missing terrain/weather evaluation and insufficient targeted training, allowing hazards to persist.",
+      "system_domain": "safety_management",
+      "flight_phase": "unknown",
+      "scenario": {
+        "flight_phase": "unknown",
+        "weather": "High-plateau region with complex terrain and meteorological conditions",
+        "mission_type": "High-plateau scientific experiment operation",
+        "airport_env": "Work area in Tibet high plateau",
+        "description": "Company risk identification and control for the specific high-plateau operation were insufficient; training did not cover terrain/weather characteristics and related risk alerts and mitigations."
+      },
+      "assets": [
+        {
+          "name": "Operator safety risk management process",
+          "asset_type": "system",
+          "system_domain": "safety_management",
+          "description": "Processes for hazard identification, risk assessment, and risk control/hidden danger rectification."
+        },
+        {
+          "name": "Crew training program (targeted to operation area)",
+          "asset_type": "system",
+          "system_domain": "safety_management",
+          "description": "Training content and delivery for specific high-risk, high-plateau operations."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Hazard identification and risk control for specific operation",
+          "system_domain": "safety_management",
+          "description": "Identify hazards and implement effective risk controls and hidden danger rectification before operation."
+        },
+        {
+          "name": "Comprehensive risk assessment for high-plateau operation",
+          "system_domain": "safety_management",
+          "description": "Assess terrain and meteorological conditions of the work area as part of risk assessment."
+        },
+        {
+          "name": "Provide targeted pre-operation training",
+          "system_domain": "safety_management",
+          "description": "Train crew on terrain and meteorological features and corresponding risks/mitigations."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Incomplete risk assessment (missing terrain and weather evaluation)",
+          "mode_class": "other",
+          "system_domain": "safety_management",
+          "description": "Risk assessment lacked evaluation of work area terrain and meteorological conditions, with notable omissions."
+        },
+        {
+          "name": "Targeted training deficiency (terrain/weather characteristics not covered)",
+          "mode_class": "other",
+          "system_domain": "safety_management",
+          "description": "Targeted training did not include work area terrain and meteorological characteristics, related risk prompts, and preventive measures."
+        },
+        {
+          "name": "Hazard identification and rectification not fully implemented",
+          "mode_class": "other",
+          "system_domain": "safety_management",
+          "description": "Hazard identification, risk control, and hidden danger investigation/governance were not fully implemented; related hazards were not eliminated in time."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Operation-related hazards not eliminated before mission",
+          "effect_level": "mission",
+          "description": "Relevant hidden dangers associated with the accident were not removed in time."
+        },
+        {
+          "name": "Inadequate risk prevention for high-risk area operation",
+          "effect_level": "safety",
+          "description": "Insufficient risk control contributed to unsafe exposure during high-plateau operations."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Insufficient hazard identification and risk prevention for this operation",
+          "cause_type": "organizational",
+          "description": "Operator had deficiencies in hazard identification and risk control for this mission and did not eliminate hidden dangers in time."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Pre-operation risk assessment completeness and accuracy",
+          "control_type": "safety_management",
+          "status": "ineffective",
+          "description": "Risk assessment lacked required evaluations and had obvious omissions."
+        },
+        {
+          "name": "Targeted pre-operation training content",
+          "control_type": "training",
+          "status": "ineffective",
+          "description": "Training did not cover operation area terrain/weather features and related mitigations."
+        },
+        {
+          "name": "Hazard investigation and rectification (隐患排查治理)",
+          "control_type": "safety_management",
+          "status": "ineffective",
+          "description": "Not fully implemented; relevant hidden dangers were not eliminated in time."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "亚太通航制定具体措施，保证高高原等高风险地区作业前风险评估的全面性、准确性，以及人员作业前培训的针对性，确保提前识别管控风险，有效排查治理隐患。",
+          "target_org": "海南亚太通用航空有限公司（亚太通航）",
+          "priority": "unknown",
+          "recommendation_type": "safety_management"
+        },
+        {
+          "text": "亚太通航依据《航空器驾驶员低温冰雪运行指南》（AC-91-FS-2013-18）等文件的要求，结合公司机型特点和作业特点，开展机组结冰条件下运行的针对性训练，保证机组能准确识别、正确应对严重结冰条件。",
+          "target_org": "海南亚太通用航空有限公司（亚太通航）",
+          "priority": "unknown",
+          "recommendation_type": "training"
+        }
+      ],
+      "observed_events": [],
+      "findings": [
+        {
+          "text": "亚太通航针对本次作业的隐患识别和风险防控存在不足，未及时消除相关隐患。",
+          "finding_class": "management_cause",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "亚太通航针对本次高高原作业的风险评估工作缺少对作业区地形、气象条件的评估，有较明显缺项；对机组开展的针对性培训未涉及作业区地形和气象特点的内容及其对应的风险提示与防范措施。",
+          "finding_class": "key_issue",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "该公司未充分识别与本次作业有关的危险源，风险识别管控和隐患排查治理工作未完全落实到位，未及时消除与本次事故有关的隐患。",
+          "finding_class": "management_cause",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "亚太通航针对本次作业的隐患识别和风险防控存在不足，未及时消除相关隐患。",
+          "section": "二、原因和主要问题（二）管理原因",
+          "page_hint": ""
+        },
+        {
+          "quote": "亚太通航针对本次高高原作业的风险评估工作缺少对作业区地形、气象条件的评估，有较明显缺项；对机组开展的针对性培训未涉及作业区地形和气象特点的内容及其对应的风险提示与防范措施。",
+          "section": "二、原因和主要问题（三）主要问题 2",
+          "page_hint": ""
+        },
+        {
+          "quote": "该公司未充分识别与本次作业有关的危险源，风险识别管控和隐患排查治理工作未完全落实到位，未及时消除与本次事故有关的隐患。",
+          "section": "二、原因和主要问题（三）主要问题 2",
+          "page_hint": ""
+        },
+        {
+          "quote": "亚太通航制定具体措施，保证高高原等高风险地区作业前风险评估的全面性、准确性，以及人员作业前培训的针对性，确保提前识别管控风险，有效排查治理隐患。",
+          "section": "四、整改和防范措施（一）",
+          "page_hint": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "source_id": "ntsb_as350_hydraulic_check_2015",
+  "source_url": "https://www.ntsb.gov/investigations/Pages/CEN15MA290.aspx",
+  "model": "openai/gpt-5.2",
+  "generated_at": "2026-03-09T07:52:08Z",
+  "case": {
+    "title": "Airbus Helicopters AS350 B3e hydraulic system accident",
+    "agency": "NTSB",
+    "language": "en",
+    "report_type": "accident",
+    "event_date": "2015-07-03",
+    "publish_date": "2016-11-08",
+    "aircraft_model": "Airbus Helicopters AS350 B3e",
+    "operator": "Air Methods Corporation",
+    "flight_phase": "initial_climb",
+    "severity": "accident",
+    "summary": "After liftoff, the helicopter experienced loss of hydraulic boost to pedal controls and loss of control, impacting a parking lot and burning postcrash."
+  },
+  "problem_cards": [
+    {
+      "card_id": "pc1",
+      "problem_statement": "Preflight hydraulic check left yaw servo hydraulics un-restored before takeoff, with insufficient alerting, leading to high pedal forces and loss of control after liftoff.",
+      "system_domain": "hydraulic",
+      "flight_phase": "takeoff",
+      "scenario": {
+        "flight_phase": "takeoff",
+        "weather": "Visual meteorological conditions",
+        "mission_type": "Part 135 air medical flight on a company flight plan",
+        "airport_env": "Summit Medical Center Heliport, Frisco, Colorado; crash into nearby parking lot",
+        "description": "Helicopter lifted off, yawed and rotated, then descended and impacted terrain/objects."
+      },
+      "assets": [
+        {
+          "name": "Yaw servo hydraulic switch",
+          "asset_type": "system",
+          "system_domain": "hydraulic",
+          "description": "Cockpit switch controlling hydraulic pressure to the tail rotor hydraulic circuit."
+        },
+        {
+          "name": "Tail rotor hydraulic circuit (lower hydraulic system)",
+          "asset_type": "system",
+          "system_domain": "hydraulic",
+          "description": "Provides hydraulic assistance to tail rotor flight controls."
+        },
+        {
+          "name": "Yaw load compensator accumulator and solenoid valve",
+          "asset_type": "system",
+          "system_domain": "hydraulic",
+          "description": "Provides continuous hydraulic power assistance to pedal controls during loss of lower system pressure; accumulator pressure can be depleted via test button."
+        },
+        {
+          "name": "Pedal controls (tail rotor control)",
+          "asset_type": "system",
+          "system_domain": "flight_control",
+          "description": "Pilot pedal controls for yaw/tail rotor."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Provide hydraulic boost to pedal controls",
+          "system_domain": "hydraulic",
+          "description": "Maintain low pedal forces via tail rotor servo hydraulics and yaw load compensator."
+        },
+        {
+          "name": "Preflight hydraulic check of yaw load compensator",
+          "system_domain": "operation",
+          "description": "Verify yaw load compensator functionality by switching yaw servo hydraulics OFF, using test button to deplete accumulator, then restoring hydraulics ON."
+        },
+        {
+          "name": "Alert pilot to loss of hydraulic boost to pedals",
+          "system_domain": "avionics",
+          "description": "Provide salient cues when pedal hydraulic assistance is not available before takeoff."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Yaw servo hydraulic switch not returned to ON after preflight check",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Switch left in OFF position, preventing restoration of hydraulic pressure."
+        },
+        {
+          "name": "No salient alerting for loss of hydraulic boost to pedal controls",
+          "mode_class": "degradation",
+          "system_domain": "avionics",
+          "description": "Lack of visual/aural alerting to cue pilot that hydraulic pressure was not restored."
+        },
+        {
+          "name": "Hydraulic pressure depleted in tail rotor servo and yaw load compensator accumulator",
+          "mode_class": "loss",
+          "system_domain": "hydraulic",
+          "description": "No hydraulic pressure available for tail rotor servo control and accumulator assistance."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Increased pedal loads (high pedal forces)",
+          "effect_level": "system",
+          "description": "Loss of hydraulic boost resulted in significantly increased pedal loads."
+        },
+        {
+          "name": "Uncommanded yaw and rotation after liftoff",
+          "effect_level": "mission",
+          "description": "Helicopter yawed left and rotated counterclockwise several times after liftoff."
+        },
+        {
+          "name": "Loss of control after takeoff",
+          "effect_level": "safety",
+          "description": "Control difficulty progressed to loss of control and impact."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Preflight hydraulic check depleted hydraulic pressure in tail rotor hydraulic circuit",
+          "cause_type": "technical",
+          "description": "The check sequence cut off and depleted hydraulic pressure as part of the procedure."
+        },
+        {
+          "name": "Pilot failure to reset yaw servo hydraulic switch to correct position",
+          "cause_type": "human",
+          "description": "Pilot most likely did not return the yaw servo hydraulic switch to ON before takeoff."
+        },
+        {
+          "name": "Lack of salient alerting that hydraulic pressure was not restored",
+          "cause_type": "technical",
+          "description": "Alerting deficiency might have cued pilot to the switch position error."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Preflight hydraulic check procedure for yaw load compensator",
+          "control_type": "procedure",
+          "status": "existing",
+          "description": "Operational procedures required the pilot to perform a preflight hydraulic check with specific steps including restoring the yaw servo hydraulic switch to ON."
+        },
+        {
+          "name": "Visual and aural alert for loss of hydraulic boost to pedal controls",
+          "control_type": "warning",
+          "status": "missing",
+          "description": "Salient alerting to the pilot that hydraulic pressure was not restored before takeoff was lacking."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "Require that existing Airbus Helicopters dual-hydraulic AS350-series helicopters be equipped with a visual and an aural alert for the loss of hydraulic boost to the pedal controls, which would result in increased pedal loads. (A-17-8)",
+          "target_org": "Federal Aviation Administration",
+          "priority": "unknown",
+          "recommendation_type": "design"
+        },
+        {
+          "text": "For newly manufactured dual-hydraulic AS350-series helicopters, assess and implement changes to the dual hydraulic system that would both ensure pedal control hydraulic assistance and mitigate the possibility of pilot error during any check of the hydraulic system. (A-17-9)",
+          "target_org": "Airbus Helicopters",
+          "priority": "unknown",
+          "recommendation_type": "design"
+        },
+        {
+          "text": "For existing dual-hydraulic AS350-series helicopters, assess and implement changes to the dual hydraulic system that would both ensure pedal control hydraulic assistance and mitigate the possibility of pilot error during any check of the hydraulic system. (A-17-10)",
+          "target_org": "Airbus Helicopters",
+          "priority": "unknown",
+          "recommendation_type": "design"
+        },
+        {
+          "text": "After the actions requested in Safety Recommendation A-17-10 are completed, require operators of Airbus Helicopters dual-hydraulic AS350-series helicopters to incorporate changes to the dual hydraulic system to both ensure pedal control hydraulic assistance and mitigate the possibility of pilot error during any check of the hydraulic system. (A-17-11)",
+          "target_org": "Federal Aviation Administration and the European Aviation Safety Agency",
+          "priority": "unknown",
+          "recommendation_type": "oversight"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Preflight hydraulic check performed (includes switching yaw servo hydraulics OFF and using test button)",
+          "event_type": "crew_action",
+          "timestamp_text": "",
+          "description": "Procedure involved turning yaw servo hydraulic switch OFF, pressing test button to deplete accumulator pressure, then restoring switch ON."
+        },
+        {
+          "name": "Yaw servo hydraulic switch not restored to ON before takeoff (most likely)",
+          "event_type": "crew_action",
+          "timestamp_text": "",
+          "description": "Pilot most likely did not return the yaw servo hydraulic switch to ON before takeoff."
+        },
+        {
+          "name": "Yaw left and counterclockwise rotations after liftoff",
+          "event_type": "system_state",
+          "timestamp_text": "",
+          "description": "Surveillance video showed yaw left and multiple counterclockwise rotations before descent."
+        },
+        {
+          "name": "Impact into parking lot and postcrash fire",
+          "event_type": "impact",
+          "timestamp_text": "",
+          "description": "Crashed into a parking lot and was destroyed by impact forces and postcrash fire."
+        }
+      ],
+      "findings": [
+        {
+          "text": "The probable cause of this accident was Airbus Helicopters’ dual-hydraulic AS350 B3e helicopter’s (1) preflight hydraulic check, which depleted hydraulic pressure in the tail rotor hydraulic circuit, and (2) lack of salient alerting to the pilot that hydraulic pressure was not restored before takeoff.",
+          "finding_class": "direct_cause",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "Such alerting might have cued the pilot to his failure to reset the yaw servo hydraulic switch to its correct position during the preflight hydraulic check, which resulted in a lack of hydraulic boost to the pedal controls, high pedal forces, and a subsequent loss of control after takeoff.",
+          "finding_class": "probable_cause_related",
+          "confidence_level": "explicit"
+        },
+        {
+          "text": "The NTSB investigation determined that the pilot most likely did not return the yaw servo hydraulic switch to its “ON” position before takeoff, resulting in no hydraulic pressure in both the tail rotor servo control and the yaw load compensator accumulator, a lack of hydraulic boost to the pedals, and significantly increased pedal loads.",
+          "finding_class": "key_issue",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Operational procedures for the AS350 B3e required the pilot to perform a preflight hydraulic check to ensure that the yaw load compensator was functional.",
+          "section": "What Happened",
+          "page_hint": ""
+        },
+        {
+          "quote": "The National Transportation Safety Board’s (NTSB) investigation determined that the pilot most likely did not return the yaw servo hydraulic switch to its “ON” position before takeoff, resulting in no hydraulic pressure in both the tail rotor servo control and the yaw load compensator accumulator, a lack of hydraulic boost to the pedals, and significantly increased pedal loads.",
+          "section": "What Happened",
+          "page_hint": ""
+        },
+        {
+          "quote": "The probable cause of this accident was Airbus Helicopters’ dual-hydraulic AS350 B3e helicopter’s (1) preflight hydraulic check, which depleted hydraulic pressure in the tail rotor hydraulic circuit, and (2) lack of salient alerting to the pilot that hydraulic pressure was not restored before takeoff.",
+          "section": "What We Found",
+          "page_hint": ""
+        },
+        {
+          "quote": "Surveillance videos capturing the liftoff showed the helicopter yaw to the left and rotate counterclockwise several times before descending and impacting a recreational vehicle and the parking lot.",
+          "section": "What Happened",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc2",
+      "problem_statement": "Pilot did not perform the required hover check after liftoff, reducing opportunity to detect pedal control anomaly and land safely.",
+      "system_domain": "operation",
+      "flight_phase": "initial_climb",
+      "scenario": {
+        "flight_phase": "initial_climb",
+        "weather": "Visual meteorological conditions",
+        "mission_type": "Part 135 air medical flight",
+        "airport_env": "Heliport departure area with nearby parking lot and vehicles",
+        "description": "After liftoff, control anomaly was present and a hover check could have revealed it at a safer altitude."
+      },
+      "assets": [
+        {
+          "name": "Hover check procedure",
+          "asset_type": "other",
+          "system_domain": "operation",
+          "description": "Post-liftoff hover check required by operational procedures."
+        },
+        {
+          "name": "Pedal controls (tail rotor control)",
+          "asset_type": "system",
+          "system_domain": "flight_control",
+          "description": "Pedal forces and response could be assessed during hover check."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Detect abnormal control forces/response during hover",
+          "system_domain": "operation",
+          "description": "Hover check intended to verify controllability and identify anomalies early."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Hover check not performed after liftoff",
+          "mode_class": "control_error",
+          "system_domain": "operation",
+          "description": "Required hover check omitted."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Reduced chance to detect pedal control anomaly at low altitude",
+          "effect_level": "mission",
+          "description": "Omission removed an opportunity to identify high pedal forces early."
+        },
+        {
+          "name": "Reduced opportunity to safely land",
+          "effect_level": "safety",
+          "description": "Hover check could have allowed safe landing at an altitude that could have allowed it."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Pilot omission of required hover check",
+          "cause_type": "human",
+          "description": "Pilot did not perform hover check required by operational procedures."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Operational requirement to perform hover check",
+          "control_type": "procedure",
+          "status": "existing",
+          "description": "Operational procedures required a hover check after liftoff."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "No hover check observed on video",
+          "event_type": "inspection",
+          "timestamp_text": "",
+          "description": "Video evidence showed the pilot did not perform a hover check as required."
+        }
+      ],
+      "findings": [
+        {
+          "text": "Contributing to the accident was the pilot’s failure to perform a hover check after liftoff, which would have alerted him to the pedal control anomaly at an altitude that could have allowed him to safely land the helicopter.",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Video evidence also showed that the pilot did not perform a hover check, as required by operational procedures",
+          "section": "What Happened",
+          "page_hint": ""
+        },
+        {
+          "quote": "Contributing to the accident was the pilot’s failure to perform a hover check after liftoff, which would have alerted him to the pedal control anomaly at an altitude that could have allowed him to safely land the helicopter.",
+          "section": "What We Found",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc3",
+      "problem_statement": "Non-crash-resistant fuel system facilitated a fuel-fed postcrash fire, increasing injury severity.",
+      "system_domain": "airframe_structure",
+      "flight_phase": "post_landing",
+      "scenario": {
+        "flight_phase": "post_landing",
+        "weather": "Visual meteorological conditions",
+        "mission_type": "Part 135 air medical flight",
+        "airport_env": "Crash in parking lot with ground vehicles",
+        "description": "Impact forces followed by postcrash fire; injuries worsened by fuel-fed fire."
+      },
+      "assets": [
+        {
+          "name": "Fuel system",
+          "asset_type": "system",
+          "system_domain": "airframe_structure",
+          "description": "Helicopter fuel system described as not crash resistant."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Maintain fuel containment during crash sequence",
+          "system_domain": "airframe_structure",
+          "description": "Crashworthiness function to prevent fuel release and postcrash fire."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Fuel system not crash resistant",
+          "mode_class": "degradation",
+          "system_domain": "airframe_structure",
+          "description": "Design did not prevent fuel-fed fire after crash."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Fuel-fed postcrash fire",
+          "effect_level": "safety",
+          "description": "Postcrash fire occurred and the helicopter was destroyed."
+        },
+        {
+          "name": "Increased severity of injuries",
+          "effect_level": "safety",
+          "description": "Fire contributed to severity of occupants' injuries."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Fuel system design not crash resistant",
+          "cause_type": "technical",
+          "description": "Fuel system facilitated a fuel-fed postcrash fire."
+        }
+      ],
+      "controls": [
+        {
+          "name": "Crash-resistant fuel system",
+          "control_type": "design",
+          "status": "missing",
+          "description": "Crashworthiness feature identified as lacking."
+        }
+      ],
+      "recommendations": [
+        {
+          "text": "In collaboration with the Association of Air Medical Services and the Air Medical Operators Association, establish a working group to develop and distribute guidelines, for those who purchase, lease, or contract for helicopters, regarding the equipment and systems that would enhance the helicopters’ crashworthiness, including, at a minimum, a crash-resistant fuel system and energy-absorbing seats. (A-17-12)",
+          "target_org": "Association of Critical Care Transport",
+          "priority": "unknown",
+          "recommendation_type": "other"
+        },
+        {
+          "text": "Work with the Association of Critical Care Transport to establish a working group to develop and distribute guidelines, for those who purchase, lease, or contract for helicopters, regarding the equipment and systems that would enhance the helicopters’ crashworthiness, including, at a minimum, a crash-resistant fuel system and energy-absorbing seats. (A-17-13)",
+          "target_org": "Association of Air Medical Services and the Air Medical Operators Association",
+          "priority": "unknown",
+          "recommendation_type": "other"
+        }
+      ],
+      "observed_events": [
+        {
+          "name": "Postcrash fire",
+          "event_type": "impact",
+          "timestamp_text": "",
+          "description": "Helicopter destroyed by impact forces and a postcrash fire."
+        }
+      ],
+      "findings": [
+        {
+          "text": "Contributing to the severity of the injuries was the helicopter’s fuel system, which was not crash resistant and facilitated a fuel-fed postcrash fire.",
+          "finding_class": "risk_related",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "The helicopter was destroyed by impact forces and a postcrash fire.",
+          "section": "What Happened",
+          "page_hint": ""
+        },
+        {
+          "quote": "Contributing to the severity of the injuries was the helicopter’s fuel system, which was not crash resistant and facilitated a fuel-fed postcrash fire.",
+          "section": "What We Found",
+          "page_hint": ""
+        }
+      ]
+    },
+    {
+      "card_id": "pc4",
+      "problem_statement": "Onboard image recorder lacked required crash resistance, preventing recovery of recorded data after impact and fire.",
+      "system_domain": "avionics",
+      "flight_phase": "post_landing",
+      "scenario": {
+        "flight_phase": "post_landing",
+        "weather": "",
+        "mission_type": "",
+        "airport_env": "",
+        "description": "Recorder was damaged by impact and postcrash fire; data could not be recovered."
+      },
+      "assets": [
+        {
+          "name": "Onboard image recorder",
+          "asset_type": "system",
+          "system_domain": "avionics",
+          "description": "Voluntarily equipped onboard image recorder not compliant with FAA TSO crash-resistance provisions."
+        }
+      ],
+      "functions": [
+        {
+          "name": "Survive crash and preserve recorded data",
+          "system_domain": "avionics",
+          "description": "Crash-resistant recording to enable postaccident data recovery."
+        }
+      ],
+      "failure_modes": [
+        {
+          "name": "Recorder not compliant with crash-resistance provisions",
+          "mode_class": "degradation",
+          "system_domain": "avionics",
+          "description": "Did not comply with FAA TSO minimum performance standards for lightweight flight recorder systems."
+        },
+        {
+          "name": "Recorded data unrecoverable due to impact and fire damage",
+          "mode_class": "loss",
+          "system_domain": "avionics",
+          "description": "NTSB unable to recover data from the recorder after damage."
+        }
+      ],
+      "effects": [
+        {
+          "name": "Loss of recorded data for investigation",
+          "effect_level": "mission",
+          "description": "Investigation data from the recorder could not be retrieved."
+        }
+      ],
+      "causes": [
+        {
+          "name": "Impact and postcrash fire damage",
+          "cause_type": "environmental",
+          "description": "Damage prevented data recovery."
+        },
+        {
+          "name": "Insufficient crash resistance of recorder installation/standard",
+          "cause_type": "technical",
+          "description": "Recorder did not meet applicable crash-resistance provisions of FAA TSO referenced in the report."
+        }
+      ],
+      "controls": [
+        {
+          "name": "FAA TSO crash-resistance minimum performance standards for lightweight flight recorder systems",
+          "control_type": "design",
+          "status": "ineffective",
+          "description": "Recorder did not comply with crash-resistance provisions cited."
+        }
+      ],
+      "recommendations": [],
+      "observed_events": [
+        {
+          "name": "Recorder data not recovered",
+          "event_type": "other",
+          "timestamp_text": "",
+          "description": "NTSB unable to recover recorder data due to impact and postcrash fire damage."
+        }
+      ],
+      "findings": [
+        {
+          "text": "However, this recorder did not comply with the crash-resistance provisions of an FAA technical standard order (TSO) addressing the minimum performance standards for lightweight flight recorder systems, and the NTSB was unable to recover data from the recorder due to impact and postcrash fire damage.",
+          "finding_class": "other",
+          "confidence_level": "explicit"
+        }
+      ],
+      "evidence": [
+        {
+          "quote": "Air Methods voluntarily equipped the helicopter with an onboard image recorder. However, this recorder did not comply with the crash-resistance provisions of an FAA technical standard order (TSO) addressing the minimum performance standards for lightweight flight recorder systems, and the NTSB was unable to recover data from the recorder due to impact and postcrash fire damage.",
+          "section": "What Happened",
+          "page_hint": ""
+        }
+      ]
+    }
+  ]
+}
