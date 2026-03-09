@@ -1,6 +1,7 @@
 .assets
 .DS_Store
 .env
+.env.*
 *.pyc
 dist/
 build/
@@ -21,3 +22,19 @@ poetry.lock
 .pytest_cache/
 botpy.log
 tests/
+
+# Local nanobot runtime/config state
+.nanobot/
+config.json
+auth/
+auth-*/
+*auth*/
+*.token
+*.tokens
+*.secret
+*.secrets
+*.pem
+*.key
+
+# Local/generated data artifacts
+aviation-cup/fmea-corpus/raw/
